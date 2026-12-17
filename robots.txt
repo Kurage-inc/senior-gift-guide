@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kurage-inc.github.io/senior-gift-guide/sitemap.xml
