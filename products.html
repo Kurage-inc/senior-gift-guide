@@ -46,7 +46,27 @@ table.cmp th{background:#eef5f0}
 <header><p class="kicker">親の暮らし見守りガイド</p><h1>紹介した商品の一覧</h1>
 <p class="lead">単なる商品の羅列ではなく、なぜその商品なのか、類似商品と比べてどうかを各記事で説明しています。ここでは年代別・状況別に、紹介したすべての商品・サービスを探せます。</p>
 <p class="pr"><strong>PR表記：</strong>当サイトには広告・アフィリエイトリンクが含まれます。リンク先で購入されると運営者に報酬が支払われることがあります。価格・在庫・条件はリンク先でご確認ください。</p></header>
-<main>
+<main><section><h2>絞り込んで探す</h2>
+<div class="shopnav" role="group" aria-label="フィルタ">
+<button type="button" data-f="all">すべて</button>
+<button type="button" data-f="age60">60代</button>
+<button type="button" data-f="age70">70代</button>
+<button type="button" data-f="age80">80代以上</button>
+<button type="button" data-f="watch">見守り</button>
+<button type="button" data-f="gift">贈り物</button>
+<button type="button" data-f="care">介護</button>
+<button type="button" data-f="newyear">帰省</button>
+</div>
+<div class="grid" id="plist">
+<div class="pcard" data-tags="age70 age80 watch"><div class="cat">見守り</div><div class="name">MANOMA「親の見守りセット」</div><span class="badge">PR</span><div class="price">月額3,278円</div><div class="note">初月1,650円・2026年12月19日確認</div><a class="cta" href="watch.html">条件を見る</a></div>
+<div class="pcard" data-tags="age70 age80 care"><div class="cat">介護サービス</div><div class="name">イチロウ（介護保険外）</div><span class="badge">PR</span><div class="price">1時間3,740円〜</div><div class="note">税込・交通費別・2026年12月19日確認</div><a class="cta" href="care.html">条件を見る</a></div>
+<div class="pcard" data-tags="age60 age70 gift"><div class="cat">贈り物</div><div class="name">LED拡大鏡 スタンドルーペ</div><span class="badge">PR</span><div class="price">1,598円</div><div class="note">2026年12月19日確認・電池別</div><a class="cta" href="loupe.html">種類比較を見る</a></div>
+<div class="pcard" data-tags="age80 care"><div class="cat">介護用品</div><div class="name">ライフリー うす型軽快パンツ（2コセット）</div><span class="badge">PR</span><div class="price">5,759円</div><div class="note">税込・送料別・2026年12月19日確認</div><a class="cta" href="care.html">選び方を見る</a></div>
+<div class="pcard" data-tags="age60 age70 newyear gift"><div class="cat">帰省の手土産</div><div class="name">どら焼きとオリーブオイルのセット</div><span class="badge">PR</span><div class="price">1,000円</div><div class="note">2026年12月19日確認</div><a class="cta" href="newyear.html">選び方を見る</a></div>
+</div>
+<script>
+document.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){var f=b.getAttribute('data-f');document.querySelectorAll('#plist .pcard').forEach(function(c){c.style.display=(f==='all'||c.getAttribute('data-tags').split(' ').indexOf(f)>=0)?'':'none';});});});
+</script></section>
 <nav class="card" aria-label="目次"><strong>目次</strong><ul>
 <li><a href="index.html">目次へ戻る</a></li>
 <li><a href="#age60">60代の親へ</a></li>
