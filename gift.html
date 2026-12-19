@@ -11,51 +11,58 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kurage-inc.github.io/senior-gift-guide/gift.html">
 <style>
-:root{--ink:#2b2b2b;--muted:#555;--line:#d8cfc0;--accent:#1f6b4a;--accent2:#b65c2e;--soft:#f7f3ea;--warn:#fff7e8;--bg:#fffdf8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);font-size:20px;line-height:2}
-header,main,footer{max-width:920px;margin:auto;padding:28px 22px}
-header{padding-top:48px;text-align:center}.kicker{display:inline-block;background:var(--soft);border:2px solid var(--line);border-radius:999px;padding:6px 22px;color:var(--accent);font-weight:700;font-size:20px}
-h1{font-size:clamp(34px,7vw,52px);line-height:1.4;margin:.4em 0}h2{font-size:32px;line-height:1.45;margin-top:2.2em;background:var(--soft);border-left:10px solid var(--accent);border-radius:12px;padding:14px 18px}h3{font-size:24px;margin-top:1.6em;color:var(--accent)}
-.lead{font-size:22px;color:var(--muted);text-align:left}.pr,.note{background:var(--warn);border:2px solid #ead9ae;border-radius:16px;padding:18px 22px;text-align:left}
-.card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:22px 24px;margin:18px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-nav.card ul{list-style:none;padding:0;margin:12px 0}nav.card li{margin:12px 0}nav.card a{display:block;background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:16px 20px;font-size:22px;font-weight:700;text-decoration:none}
-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:19px}th,td{border:2px solid var(--line);padding:14px;text-align:left;vertical-align:top}th{background:var(--soft)}
-.check li{margin:.6em 0}.placeholder{border:3px dashed #c9bda6;border-radius:16px;padding:20px;color:var(--muted);background:#fff}
-.placeholder a{display:inline-block;background:var(--accent2);color:#fff;font-weight:700;font-size:22px;border-radius:999px;padding:14px 28px;text-decoration:none;margin:8px 0}
-footer{color:var(--muted);font-size:17px;border-top:2px solid var(--line)}a{color:var(--accent);text-underline-offset:4px}
-@media(max-width:640px){body{font-size:19px}h2{font-size:28px}table{font-size:17px}}
-body{line-break:strict;word-break:normal;overflow-wrap:break-word}
-.nb{display:inline-block}
-.illust{display:block;margin:18px auto;max-width:520px;width:100%;height:auto}
-.back{display:block;text-align:center;background:var(--accent);color:#fff;font-weight:700;font-size:22px;border-radius:999px;padding:16px 24px;text-decoration:none;margin:28px 0}
-button{font-size:20px;padding:14px 28px;border-radius:999px;border:2px solid var(--line);background:var(--soft);cursor:pointer}
-@media(max-width:640px){th,td{padding:10px}}
-
-/* shop v5: 現役・中年世代向けに情報密度を上げ、通販サイト的要素を追加 */
-body{font-size:16px;line-height:1.65}
-main,header,footer{max-width:1080px}
-h1{font-size:1.7rem} h2{font-size:1.25rem;margin-top:1.4em}
-.card,.placeholder{padding:14px 16px;margin:12px 0}
-.shopnav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.shopnav a{background:#2f6f4e;color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:700;font-size:.95rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:14px 0}
-.pcard{border:1px solid #d8e2da;border-radius:14px;padding:14px;background:#fff}
-.pcard .cat{font-size:.8rem;color:#2f6f4e;font-weight:700}
-.pcard .name{font-weight:700;margin:4px 0}
-.pcard .price{font-size:1.15rem;font-weight:800;color:#b3541e}
-.pcard .note{font-size:.85rem;color:#555}
-.cta{display:inline-block;margin-top:8px;background:#e07a2f;color:#fff!important;text-decoration:none;padding:9px 16px;border-radius:10px;font-weight:700}
-.badge{display:inline-block;background:#f3e2c7;color:#7a4a12;border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-right:6px}
-table.cmp{width:100%;border-collapse:collapse;font-size:.92rem}
-table.cmp th,table.cmp td{border:1px solid #d8e2da;padding:8px;text-align:left;vertical-align:top}
-table.cmp th{background:#eef5f0}
-.sitehead{background:#1f4d35;color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.logo{color:#fff;font-weight:800;text-decoration:none;font-size:1.05rem}
-.catnav{display:flex;flex-wrap:wrap;gap:10px}.catnav a{color:#dff0e4;text-decoration:none;font-weight:700;font-size:.92rem}
+:root{--green:#14532d;--green2:#166534;--orange:#ea580c;--bg:#f3f4f1;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--pr:#b45309}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.proto{background:#111827;color:#fde68a;text-align:center;padding:6px;font-size:12.5px;font-weight:700}
+header{position:sticky;top:0;z-index:20;background:var(--green);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.hwrap{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 16px}
+.logo{font-weight:800;font-size:18px;white-space:nowrap}.logo small{display:block;font-size:10.5px;font-weight:400;opacity:.85}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav a{padding:6px 10px;border-radius:999px;font-size:13.5px}nav a:hover,nav a.on{background:rgba(255,255,255,.16)}
+.hcta{margin-left:auto;background:var(--orange);padding:8px 14px;border-radius:8px;font-weight:700;font-size:13.5px;white-space:nowrap}
+main{max-width:1180px;margin:auto;padding:18px 16px 90px}
+.hero{background:linear-gradient(120deg,#14532d,#1d6a3c);color:#fff;border-radius:16px;padding:22px 24px;display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.hero h1{margin:0 0 8px;font-size:26px;line-height:1.3}.hero p{margin:0;opacity:.92;font-size:14px}
+.trust{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:12px 14px;font-size:13px}
+.trust b{display:block;margin-bottom:4px}
+h2{font-size:19px;margin:26px 0 10px;border-left:5px solid var(--green2);padding-left:9px}
+.situ{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.situ a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center;font-weight:700;font-size:13.5px}
+.situ span{display:block;font-size:24px;margin-bottom:5px}.situ small{display:block;color:var(--mut);font-weight:400;font-size:11.5px;margin-top:3px}
+.situ a:hover{border-color:var(--green2);box-shadow:0 4px 14px rgba(0,0,0,.07)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{border:1px solid #cbd5c9;background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer}
+.chips button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.thumb{height:74px;border-radius:10px;background:linear-gradient(135deg,#e8f3ea,#fdf2e3);display:flex;align-items:center;justify-content:center;font-size:34px}
+.cat{font-size:11px;color:var(--green2);font-weight:800;letter-spacing:.04em}
+.pr{display:inline-block;background:#fef3c7;color:var(--pr);border:1px solid #fcd34d;font-size:10.5px;font-weight:800;border-radius:4px;padding:1px 5px;vertical-align:2px}
+.pcard h3{margin:0;font-size:15px;line-height:1.4}
+.price{font-size:19px;font-weight:800}.price small{font-size:11.5px;color:var(--mut);font-weight:400}
+.note{font-size:12px;color:var(--mut);flex:1}
+.cta{display:block;text-align:center;background:var(--orange);color:#fff;font-weight:800;border-radius:9px;padding:10px;font-size:13.5px}
+.cta.sub{background:#fff;color:var(--green);border:1.5px solid var(--green2)}
+.cols{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.verdict{background:#ecfdf3;border:1.5px solid #86c79b;border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.verdict b{color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--green);color:#fff;padding:9px 10px;text-align:left}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.rec td{background:#f0fdf4}td .mark{font-weight:800;color:var(--green2)}
+.side{position:sticky;top:76px}
+.check{list-style:none;margin:0;padding:0;font-size:13.5px}.check li{padding:7px 0;border-bottom:1px dashed var(--line)}
+.check li:before{content:"☐ ";color:var(--green2);font-weight:800}
+.foot{color:var(--mut);font-size:12px;margin-top:22px}
 .bottomnav{display:none}
-@media(max-width:720px){.bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:#1f4d35;z-index:20}.bottomnav a{flex:1;text-align:center;color:#fff;text-decoration:none;padding:12px 4px;font-weight:700;font-size:.9rem}body{padding-bottom:56px}}</style>
+@media(max-width:900px){.situ{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.side{position:static}.hero{grid-template-columns:1fr}nav{display:none}}
+@media(max-width:640px){.grid{grid-template-columns:1fr 1fr}.situ{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:21px}
+.bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:30}
+.bottomnav a{flex:1;text-align:center;padding:9px 0 7px;font-size:11px;font-weight:700}.bottomnav span{display:block;font-size:18px}}
+</style>
 </head>
-<body><div class="sitehead"><a class="logo" href="index.html">親の暮らし見守りガイド</a><nav class="catnav"><a href="gift.html">贈り物</a><a href="watch.html">見守り</a><a href="care.html">介護</a><a href="newyear.html">帰省</a><a href="products.html">全商品</a><a href="standard.html">紹介基準</a></nav></div>
+<body><header><div class="hwrap"><div class="logo">親の暮らし見守りガイド<small>離れて暮らす親のために、比べられる形で</small></div><nav><a href="index.html">状況から探す</a><a href="gift.html">贈り物</a><a href="watch.html">見守り</a><a href="care.html">介護用品・サービス</a><a href="newyear.html">帰省</a><a href="products.html">全商品一覧</a><a href="standard.html">紹介基準</a></nav><a class="hcta" href="products.html">全5件を見る</a></div></header>
 <header>
 <p class="kicker"><a href="index.html" style="text-decoration:none">親の暮らし見守りガイド</a></p>
 <h1><span class="nb">親への贈り物：</span><span class="nb">失敗しにくい</span><span class="nb">選び方</span></h1>
@@ -86,5 +93,5 @@ table.cmp th{background:#eef5f0}
 <footer>
 <p>運営方針：効能効果をうたわず、選び方と確認手順を中心に掲載します。情報は掲載時点のもので、変更される場合があります。</p>
 <p>Amazonのアソシエイトとして、親の暮らし見守りガイドは適格販売により収入を得ています。</p></footer>
-<nav class="bottomnav"><a href="index.html">トップ</a><a href="products.html">全商品</a><a href="watch.html">見守り</a><a href="care.html">介護</a></nav></body>
+<nav class="bottomnav"><a href="index.html"><span>🏠</span>トップ</a><a href="products.html"><span>🔎</span>全商品</a><a href="watch.html"><span>📷</span>見守り</a><a href="care.html"><span>🤝</span>介護</a></nav></body>
 </html>
