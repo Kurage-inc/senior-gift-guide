@@ -52,9 +52,13 @@ table.cmp th{background:#eef5f0}
 .sitgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:14px 0}
 .sit{display:block;text-decoration:none;color:inherit;border:2px solid #2f6f4e;border-radius:16px;padding:18px;background:#f4faf6}
 .sit strong{font-size:1.1rem;color:#2f6f4e}
-.sit span{display:block;margin-top:6px;font-size:.92rem;color:#444}</style>
+.sit span{display:block;margin-top:6px;font-size:.92rem;color:#444}.sitehead{background:#1f4d35;color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.logo{color:#fff;font-weight:800;text-decoration:none;font-size:1.05rem}
+.catnav{display:flex;flex-wrap:wrap;gap:10px}.catnav a{color:#dff0e4;text-decoration:none;font-weight:700;font-size:.92rem}
+.bottomnav{display:none}
+@media(max-width:720px){.bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:#1f4d35;z-index:20}.bottomnav a{flex:1;text-align:center;color:#fff;text-decoration:none;padding:12px 4px;font-weight:700;font-size:.9rem}body{padding-bottom:56px}}</style>
 </head>
-<body>
+<body><div class="sitehead"><a class="logo" href="index.html">親の暮らし見守りガイド</a><nav class="catnav"><a href="gift.html">贈り物</a><a href="watch.html">見守り</a><a href="care.html">介護</a><a href="newyear.html">帰省</a><a href="products.html">全商品</a><a href="standard.html">紹介基準</a></nav></div>
 <header>
 <p class="kicker">親の暮らし見守りガイド</p>
 <h1><span class="nb">親への贈り物・</span><span class="nb">見守り・</span><span class="nb">介護用品、</span><br><span class="nb">買う前に</span><span class="nb">決めること</span></h1>
@@ -103,5 +107,5 @@ table.cmp th{background:#eef5f0}
 <footer>
 <p>運営方針：効能効果をうたわず、選び方と確認手順を中心に掲載します。情報は掲載時点のもので、変更される場合があります。</p>
 <p>Amazonのアソシエイトとして、親の暮らし見守りガイドは適格販売により収入を得ています。</p></footer>
-</body>
+<nav class="bottomnav"><a href="index.html">トップ</a><a href="products.html">全商品</a><a href="watch.html">見守り</a><a href="care.html">介護</a></nav></body>
 </html>
