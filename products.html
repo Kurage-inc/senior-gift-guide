@@ -8,7 +8,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55}
 a{color:inherit;text-decoration:none}
 .proto{background:#111827;color:#fde68a;text-align:center;padding:6px;font-size:12.5px;font-weight:700}
-header{position:sticky;top:0;z-index:20;background:var(--green);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+header{z-index:20;background:var(--green);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .hwrap{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 16px}
 .logo{font-weight:800;font-size:18px;white-space:nowrap}.logo small{display:block;font-size:10.5px;font-weight:400;opacity:.85}
 nav{display:flex;gap:4px;flex-wrap:wrap}nav a{padding:6px 10px;border-radius:999px;font-size:13.5px}nav a:hover,nav a.on{background:rgba(255,255,255,.16)}
@@ -44,19 +44,19 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}
 th{background:var(--green);color:#fff;padding:9px 10px;text-align:left}
 td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 tr.rec td{background:#f0fdf4}td .mark{font-weight:800;color:var(--green2)}
-.side{position:sticky;top:76px}
+.side{position:static}
 .check{list-style:none;margin:0;padding:0;font-size:13.5px}.check li{padding:7px 0;border-bottom:1px dashed var(--line)}
 .check li:before{content:"☐ ";color:var(--green2);font-weight:800}
 .foot{color:var(--mut);font-size:12px;margin-top:22px}
-.bottomnav{display:none}
+
 @media(max-width:900px){.situ{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.side{position:static}.hero{grid-template-columns:1fr}nav{display:none}}
 @media(max-width:640px){.grid{grid-template-columns:1fr 1fr}.situ{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:21px}
-.bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:30}
-.bottomnav a{flex:1;text-align:center;padding:9px 0 7px;font-size:11px;font-weight:700}.bottomnav span{display:block;font-size:18px}}
+
+}
 </style></head><body><header><div class="hwrap"><div class="logo">親の暮らし見守りガイド<small>離れて暮らす親のために、比べられる形で</small></div><nav><a href="index.html">状況から探す</a><a href="gift.html">贈り物</a><a href="watch.html">見守り</a><a href="care.html">介護用品・サービス</a><a href="newyear.html">帰省</a><a href="products.html">全商品一覧</a><a href="checklist.html">年末年始チェック</a><a href="standard.html">紹介基準</a></nav><a class="hcta" href="products.html">全5件を見る</a></div></header>
 <header><p class="kicker">親の暮らし見守りガイド</p><h1>紹介した商品の一覧</h1>
 <p class="lead">単なる商品の羅列ではなく、なぜその商品なのか、類似商品と比べてどうかを各記事で説明しています。ここでは年代別・状況別に、紹介したすべての商品・サービスを探せます。</p>
-<p class="pr"><strong>PR表記：</strong>当サイトには広告・アフィリエイトリンクが含まれます。リンク先で購入されると運営者に報酬が支払われることがあります。価格・在庫・条件はリンク先でご確認ください。</p></header>
+</header>
 <main><section><h2>絞り込んで探す</h2>
 <div class="shopnav" role="group" aria-label="フィルタ">
 <button type="button" data-f="all">すべて</button>
@@ -69,11 +69,11 @@ tr.rec td{background:#f0fdf4}td .mark{font-weight:800;color:var(--green2)}
 <button type="button" data-f="newyear">帰省</button>
 </div>
 <div class="grid" id="plist">
-<div class="pcard" data-tags="age70 age80 watch"><div class="cat">見守り</div><div class="name">MANOMA「親の見守りセット」</div><span class="badge">PR</span><div class="price">月額3,278円</div><div class="note">初月1,650円・2026年12月19日確認</div><a class="cta" href="watch.html">条件を見る</a></div>
-<div class="pcard" data-tags="age70 age80 care"><div class="cat">介護サービス</div><div class="name">イチロウ（介護保険外）</div><span class="badge">PR</span><div class="price">1時間3,740円〜</div><div class="note">税込・交通費別・2026年12月19日確認</div><a class="cta" href="care.html">条件を見る</a></div>
-<div class="pcard" data-tags="age60 age70 gift"><div class="cat">贈り物</div><div class="name">LED拡大鏡 スタンドルーペ</div><span class="badge">PR</span><div class="price">1,598円</div><div class="note">2026年12月19日確認・電池別</div><a class="cta" href="loupe.html">種類比較を見る</a></div>
-<div class="pcard" data-tags="age80 care"><div class="cat">介護用品</div><div class="name">ライフリー うす型軽快パンツ（2コセット）</div><span class="badge">PR</span><div class="price">5,759円</div><div class="note">税込・送料別・2026年12月19日確認</div><a class="cta" href="care.html">選び方を見る</a></div>
-<div class="pcard" data-tags="age60 age70 newyear gift"><div class="cat">帰省の手土産</div><div class="name">どら焼きとオリーブオイルのセット</div><span class="badge">PR</span><div class="price">1,000円</div><div class="note">2026年12月19日確認</div><a class="cta" href="newyear.html">選び方を見る</a></div>
+<div class="pcard" data-tags="age70 age80 watch"><div class="cat">見守り</div><div class="name">MANOMA「親の見守りセット」</div><div class="price">月額3,278円</div><div class="note">初月1,650円・2026年12月19日確認</div><a class="cta" href="watch.html">条件を見る</a></div>
+<div class="pcard" data-tags="age70 age80 care"><div class="cat">介護サービス</div><div class="name">イチロウ（介護保険外）</div><div class="price">1時間3,740円〜</div><div class="note">税込・交通費別・2026年12月19日確認</div><a class="cta" href="care.html">条件を見る</a></div>
+<div class="pcard" data-tags="age60 age70 gift"><div class="cat">贈り物</div><div class="name">LED拡大鏡 スタンドルーペ</div><div class="price">1,598円</div><div class="note">2026年12月19日確認・電池別</div><a class="cta" href="loupe.html">種類比較を見る</a></div>
+<div class="pcard" data-tags="age80 care"><div class="cat">介護用品</div><div class="name">ライフリー うす型軽快パンツ（2コセット）</div><div class="price">5,759円</div><div class="note">税込・送料別・2026年12月19日確認</div><a class="cta" href="care.html">選び方を見る</a></div>
+<div class="pcard" data-tags="age60 age70 newyear gift"><div class="cat">帰省の手土産</div><div class="name">どら焼きとオリーブオイルのセット</div><div class="price">1,000円</div><div class="note">2026年12月19日確認</div><a class="cta" href="newyear.html">選び方を見る</a></div>
 </div>
 <script>
 document.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){var f=b.getAttribute('data-f');document.querySelectorAll('#plist .pcard').forEach(function(c){c.style.display=(f==='all'||c.getAttribute('data-tags').split(' ').indexOf(f)>=0)?'':'none';});});});
@@ -112,5 +112,5 @@ document.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('cl
 <section><h2 id="ranking">ランキングの考え方</h2>
 <p>ランキングは、価格の安さだけでは決めません。向く家庭・向かない家庭、総額、やめ方、確認日と公式出典がそろったものだけを比べ、なぜその順位なのかを記事の中で説明します。比較に使った類似商品も、この一覧に残していきます。</p></section>
 </main>
-<footer><p>Amazonのアソシエイトとして、親の暮らし見守りガイドは適格販売により収入を得ています。</p></footer>
-<nav class="bottomnav"><a href="index.html"><span>🏠</span>トップ</a><a href="products.html"><span>🔎</span>全商品</a><a href="watch.html"><span>📷</span>見守り</a><a href="care.html"><span>🤝</span>介護</a></nav></body></html>
+<footer><p>当サイトには広告・アフィリエイトリンクが含まれます。リンク先で購入されると運営者に報酬が支払われることがあります。価格・在庫・条件はリンク先でご確認ください。</p><p>Amazonのアソシエイトとして、親の暮らし見守りガイドは適格販売により収入を得ています。</p><p>運営方針：効能効果をうたわず、選び方と確認手順を中心に掲載します。情報は掲載時点のもので、変更される場合があります。</p></footer>
+</body></html>

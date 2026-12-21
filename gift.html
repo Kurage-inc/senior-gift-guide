@@ -15,7 +15,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55}
 a{color:inherit;text-decoration:none}
 .proto{background:#111827;color:#fde68a;text-align:center;padding:6px;font-size:12.5px;font-weight:700}
-header{position:sticky;top:0;z-index:20;background:var(--green);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+header{z-index:20;background:var(--green);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .hwrap{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 16px}
 .logo{font-weight:800;font-size:18px;white-space:nowrap}.logo small{display:block;font-size:10.5px;font-weight:400;opacity:.85}
 nav{display:flex;gap:4px;flex-wrap:wrap}nav a{padding:6px 10px;border-radius:999px;font-size:13.5px}nav a:hover,nav a.on{background:rgba(255,255,255,.16)}
@@ -51,15 +51,15 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}
 th{background:var(--green);color:#fff;padding:9px 10px;text-align:left}
 td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 tr.rec td{background:#f0fdf4}td .mark{font-weight:800;color:var(--green2)}
-.side{position:sticky;top:76px}
+.side{position:static}
 .check{list-style:none;margin:0;padding:0;font-size:13.5px}.check li{padding:7px 0;border-bottom:1px dashed var(--line)}
 .check li:before{content:"☐ ";color:var(--green2);font-weight:800}
 .foot{color:var(--mut);font-size:12px;margin-top:22px}
-.bottomnav{display:none}
+
 @media(max-width:900px){.situ{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.side{position:static}.hero{grid-template-columns:1fr}nav{display:none}}
 @media(max-width:640px){.grid{grid-template-columns:1fr 1fr}.situ{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:21px}
-.bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:30}
-.bottomnav a{flex:1;text-align:center;padding:9px 0 7px;font-size:11px;font-weight:700}.bottomnav span{display:block;font-size:18px}}
+
+}
 </style>
 </head>
 <body><header><div class="hwrap"><div class="logo">親の暮らし見守りガイド<small>離れて暮らす親のために、比べられる形で</small></div><nav><a href="index.html">状況から探す</a><a href="gift.html">贈り物</a><a href="watch.html">見守り</a><a href="care.html">介護用品・サービス</a><a href="newyear.html">帰省</a><a href="products.html">全商品一覧</a><a href="checklist.html">年末年始チェック</a><a href="standard.html">紹介基準</a></nav><a class="hcta" href="products.html">全5件を見る</a></div></header>
@@ -67,11 +67,11 @@ tr.rec td{background:#f0fdf4}td .mark{font-weight:800;color:var(--green2)}
 <p class="kicker"><a href="index.html" style="text-decoration:none">親の暮らし見守りガイド</a></p>
 <h1><span class="nb">親への贈り物：</span><span class="nb">失敗しにくい</span><span class="nb">選び方</span></h1>
 <p class="lead">「良いもの」より「生活に入るもの」。消耗品や日用品の選び方と、予算の見方。</p>
-<p class="pr"><strong>PR表記：</strong>当サイトには広告・アフィリエイトリンクが含まれる場合があります。リンク先で購入されると運営者に報酬が支払われることがあります。価格・在庫・条件はリンク先でご確認ください。</p>
+
 </header>
 <main>
 <section>
-<svg class="illust" viewBox="0 0 520 360" role="img" aria-label="挿絵"><rect x="150" y="90" width="220" height="150" rx="18" fill="#f3d9b8"/><rect x="245" y="90" width="30" height="150" fill="#b65c2e"/><rect x="130" y="65" width="260" height="45" rx="14" fill="#e8b07d"/><circle cx="225" cy="55" r="28" fill="none" stroke="#1f6b4a" stroke-width="10"/><circle cx="295" cy="55" r="28" fill="none" stroke="#1f6b4a" stroke-width="10"/></svg>
+
 <p>「良いもの」より「生活に入るもの」。消耗品、普段より少し良い日用品、体験や食事の機会は、置き場所を圧迫しにくい選択肢です。</p>
 <table>
 <tr><th>種類</th><th>向いている場面</th><th>確認すること</th></tr>
@@ -85,13 +85,11 @@ tr.rec td{background:#f0fdf4}td .mark{font-weight:800;color:var(--green2)}
 <li>母の日・父の日・敬老の日は配送が混むため、早めに日時指定する</li>
 <li>迷ったら、返品・交換条件が分かりやすい店を選ぶ</li>
 </ul>
-<div class="placeholder"><strong>PR</strong> <a href="https://www.amazon.co.jp/s?k=%E8%A6%AA%E3%81%B8%E3%81%AE%E8%B4%88%E3%82%8A%E7%89%A9%20%E6%B6%88%E8%80%97%E5%93%81%20%E3%82%AE%E3%83%95%E3%83%88&tag=kurage0b0-22" rel="sponsored nofollow noopener" target="_blank">親への贈り物（消耗品・ギフト）をAmazonで見る</a><br>価格・在庫・配送条件はリンク先でご確認ください。向く家庭・総額・やめ方は、上の確認表で先に決めるのがおすすめです。<br><a href="https://hb.afl.rakuten.co.jp/hgc/5b1cf41b.7dec8a8a.5b1cf41c.b7ddf811/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fphoenix-loupe%2F10000032%2F&m=https%3A%2F%2Fitem.rakuten.co.jp%2Fphoenix-loupe%2F10000032%2F" rel="sponsored nofollow noopener" target="_blank">LED拡大鏡 スタンドルーペを楽天市場で見る</a><br>表示価格1,598円は2026年12月19日確認時点のものです。最新の価格・在庫・送料はリンク先でご確認ください。LEDライト用の単3電池2本は含まれていません。置き場所と本人の希望は、上の確認表で先に決めるのがおすすめです。</div>
+<div class="placeholder"><a href="https://www.amazon.co.jp/s?k=%E8%A6%AA%E3%81%B8%E3%81%AE%E8%B4%88%E3%82%8A%E7%89%A9%20%E6%B6%88%E8%80%97%E5%93%81%20%E3%82%AE%E3%83%95%E3%83%88&tag=kurage0b0-22" rel="sponsored nofollow noopener" target="_blank">親への贈り物（消耗品・ギフト）をAmazonで見る</a><br>価格・在庫・配送条件はリンク先でご確認ください。向く家庭・総額・やめ方は、上の確認表で先に決めるのがおすすめです。<br><a href="https://hb.afl.rakuten.co.jp/hgc/5b1cf41b.7dec8a8a.5b1cf41c.b7ddf811/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fphoenix-loupe%2F10000032%2F&m=https%3A%2F%2Fitem.rakuten.co.jp%2Fphoenix-loupe%2F10000032%2F" rel="sponsored nofollow noopener" target="_blank">LED拡大鏡 スタンドルーペを楽天市場で見る</a><br>表示価格1,598円は2026年12月19日確認時点のものです。最新の価格・在庫・送料はリンク先でご確認ください。LEDライト用の単3電池2本は含まれていません。置き場所と本人の希望は、上の確認表で先に決めるのがおすすめです。</div>
 </section>
 <a class="back" href="index.html">目次へ戻る</a>
 <nav class="card" aria-label="ほかの記事"><strong>ほかの記事</strong><ul><li><a href="watch.html">2. 見守り：道具より先に、連絡の約束を決める</a></li><li><a href="care.html">3. 介護用品：サイズと返品条件で選ぶ</a></li><li><a href="newyear.html">4. 年末年始の帰省で確認すること</a></li><li><a href="standard.html">5. このサイトの紹介基準と、家族で決める1枚</a></li><li><a href="loupe.html">拡大鏡の比較：なぜスタンド型なのか</a></li></ul></nav>
 </main>
-<footer>
-<p>運営方針：効能効果をうたわず、選び方と確認手順を中心に掲載します。情報は掲載時点のもので、変更される場合があります。</p>
-<p>Amazonのアソシエイトとして、親の暮らし見守りガイドは適格販売により収入を得ています。</p></footer>
-<nav class="bottomnav"><a href="index.html"><span>🏠</span>トップ</a><a href="products.html"><span>🔎</span>全商品</a><a href="watch.html"><span>📷</span>見守り</a><a href="care.html"><span>🤝</span>介護</a></nav></body>
+<footer><p>当サイトには広告・アフィリエイトリンクが含まれます。リンク先で購入されると運営者に報酬が支払われることがあります。価格・在庫・条件はリンク先でご確認ください。</p><p>Amazonのアソシエイトとして、親の暮らし見守りガイドは適格販売により収入を得ています。</p><p>運営方針：効能効果をうたわず、選び方と確認手順を中心に掲載します。情報は掲載時点のもので、変更される場合があります。</p></footer>
+</body>
 </html>
