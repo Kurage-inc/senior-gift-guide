@@ -184,7 +184,8 @@ def main(dry=False):
     last = st.get("last_article")
     article_ok = not last or (date.today() - date.fromisoformat(last)).days >= ARTICLE_GAP
     if dry:
-        print(page_status(pages())); print("記事:", article_ok); print("手元の実測:", measure(ROOT.as_uri() + "/", pages()) or "問題なし"); return
+        gh = subprocess.run(["git", "push", "--dry-run", "origin", "HEAD"], cwd=ROOT, capture_output=True, timeout=120).returncode == 0
+        print(page_status(pages())); print("記事:", article_ok); print("GitHub への push:", "できる" if gh else "できない"); print("手元の実測:", measure(ROOT.as_uri() + "/", pages()) or "問題なし"); return
     TONIGHT.unlink(missing_ok=True)
     try:
         status, msg = run_claude(article_ok, st)
@@ -214,7 +215,11 @@ def main(dry=False):
     cm = (tn.get("commit_message") or "商品の追加").strip().splitlines()[0][:80]
     sh("git", "add", "-A")
     sh("git", "commit", "-q", "-m", f"{cm}\n\n夜間の自動作業\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>")
-    sh("git", "push", "-q", "origin", "HEAD", timeout=300)
+    try:
+        sh("git", "push", "-q", "origin", "HEAD", timeout=300)
+    except Exception as ex:  # noqa: BLE001
+        log(f"push に失敗（コミットは手元に残っている）: {ex}")
+        mail("【見守りガイド】公開（push）に失敗", f"今夜の変更はコミット済みですが、GitHub への push に失敗しました。\n\n{ex}\n\n{tn.get('summary', '')}"); return
     st = json.loads(STATE.read_text()) if STATE.exists() else {}   # amz.py が夜のあいだに書いた分も含めて読み直す
     new_page = tn.get("new_page")
     if new_page and (ROOT / "_content" / f"{new_page}.html").exists():
