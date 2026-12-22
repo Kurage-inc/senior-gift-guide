@@ -588,8 +588,42 @@
    "url": "https://www.amazon.co.jp/dp/B084HXX12J?tag=kurage0b0-22",
    "img": "https://m.media-amazon.com/images/P/B084HXX12J.09.LZZZZZZZ.jpg",
    "reason": "テレビの音を手元のスピーカーへ無線で飛ばす。テレビ本体の音量を上げずに手元で聞ける。テレビとの接続端子を先に確認。",
-   "worries": [],
+   "worries": [
+    "kikoe"
+   ],
    "rakuten": "https://hb.afl.rakuten.co.jp/hgc/5b1cf41b.7dec8a8a.5b1cf41c.b7ddf811/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FSRS-LSR200%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FSRS-LSR200%2F"
+  },
+  {
+   "id": "a8-cearvol",
+   "name": "Cearvol（集音器）",
+   "cat": "kaigo",
+   "store": "a8",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIWSG+1PX6S2+5VUY+5YJRM",
+   "pixel": "https://www10.a8.net/0.gif?a8mat=4BIWSG+1PX6S2+5VUY+5YJRM",
+   "img": null,
+   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIWSG+1PX6S2+5VUY+5ZEMP\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www24.a8.net/svt/bgt?aid=261222784104&wid=005&eno=01&mid=s00000027457001005000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www12.a8.net/0.gif?a8mat=4BIWSG+1PX6S2+5VUY+5ZEMP\" alt=\"\">",
+   "price": null,
+   "price_note": null,
+   "reason": "イヤホン型・イヤカフ型などの集音器。公式サイトで買うと、到着から45日以内なら理由を問わず返品できる（返品送料は原則自己負担）。",
+   "worries": [
+    "kikoe"
+   ]
+  },
+  {
+   "id": "a8-mimiclear",
+   "name": "ミミクリア（耳かけ型の集音器）",
+   "cat": "kaigo",
+   "store": "a8",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIWSG+1R41ZM+44UC+1HL85U",
+   "pixel": "https://www13.a8.net/0.gif?a8mat=4BIWSG+1R41ZM+44UC+1HL85U",
+   "img": null,
+   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIWSG+1R41ZM+44UC+1HLVB5\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www26.a8.net/svt/bgt?aid=261222784106&wid=005&eno=01&mid=s00000019290009004000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www17.a8.net/0.gif?a8mat=4BIWSG+1R41ZM+44UC+1HLVB5\" alt=\"\">",
+   "price": null,
+   "price_note": null,
+   "reason": "片耳用・約5gの耳かけ型。USB充電。補聴器ではなく集音器。",
+   "worries": [
+    "kikoe"
+   ]
   }
  ]
 }
