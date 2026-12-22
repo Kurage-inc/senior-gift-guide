@@ -30,8 +30,8 @@ WORRIES = [
     dict(page="tsumazuki", q="「夜の廊下や玄関の段差が気になる」", pics=["B08L9LWWTX", "B07DWZQT9H"], go="2商品を比較"),
     dict(page="loupe", q="「小さい字が読みにくそう」", pics=["B07QL4685N"], go="拡大鏡の種類を比較"),
     dict(page="bousai", q="「地震の備えがない」", pics=["B0F59PMG26", "B0BMQ49713", "B0969GFR88"], go="防災の4つを比較"),
-    dict(page="watch", q="「電話に出ない日がある」", pics=[], sum="電話・センサー・カメラ・訪問の4つを、負担と向く家庭で比べます。", go="見守りの始め方"),
-    dict(page="care", q="「介護が始まった」", pics=["rakuten-lifree", "B08ZHPLT2B", "B07YLQWF2L"], go="介護用品の選び方"),
+    dict(page="watch", q="「電話に出ない日がある」", pics=[], banner="a8-manoma", sum="電話・センサー・カメラ・訪問の4つを、負担と向く家庭で比べます。", go="見守りの始め方"),
+    dict(page="care", q="「介護が始まった」", pics=["B0CYSTBV3D", "B001GZICWQ", "B0G1R8JS76"], go="介護用品の選び方"),
 ]
 READS = ["checklist", "newyear", "gift", "standard"]  # 読みもの
 TOP_RANK = ["B0FHVYQR8H", "B0CPY9WBDV", "B0D8HJTJPP", "B08L9LWWTX", "B07QL4685N"]
@@ -68,7 +68,16 @@ def price_html(p):
 
 
 def btn(p, label=None, cls="btn"):
-    return f'<a class="{cls}" href="{e(p["url"])}" {REL}>{label or STORE[p["store"]]}</a>{pixel(p)}'
+    rk = f'<a class="rk" href="{e(p["rakuten"])}" {REL}>楽天市場で探す</a>' if p.get("rakuten") else ""
+    return f'<a class="{cls}" href="{e(p["url"])}" {REL}>{label or STORE[p["store"]]}</a>{rk}{pixel(p)}'
+
+
+def banner(p):
+    """A8 の公式バナー（受け取ったコードをそのまま入れる）"""
+    if not p.get("banner"):
+        return ""
+    note = f'<p class="bnote">{e(p["banner_note"])}</p>' if p.get("banner_note") else ""
+    return f'<div class="banner">{p["banner"]}</div>{note}'
 
 
 def card(p):
@@ -81,7 +90,7 @@ def card(p):
 def tcard(p, detailed=True):
     text = p["detail"] if detailed and p.get("detail") else e(p["reason"])
     return (f'<article class="tcard" data-cat="{p["cat"]}" data-text="{e(p["name"] + " " + CATS[p["cat"]] + " " + p["reason"])}">'
-            f'<span class="cat">{CATS[p["cat"]]}</span><h3>{e(p["name"])}</h3>{price_html(p)}'
+            f'{banner(p)}<span class="cat">{CATS[p["cat"]]}</span><h3>{e(p["name"])}</h3>{price_html(p)}'
             f'<p class="why" style="margin:0">{text}</p>{btn(p)}</article>')
 
 
@@ -197,8 +206,16 @@ def index_page(pages):
     worries = ""
     for w in WORRIES:
         pics = "".join(img(PROD[i]) for i in w["pics"])
-        mid = f'<div class="pics">{pics}</div>' if pics else f'<p class="sum" style="margin:0">{e(w["sum"])}</p>'
-        worries += f'<a class="worry" href="{w["page"]}.html"><span class="q">{e(w["q"])}</span>{mid}<span class="go">{e(w["go"])} →</span></a>'
+        if pics:
+            mid = f'<div class="pics">{pics}</div>'
+        elif w.get("banner"):
+            mid = banner(PROD[w["banner"]])
+        else:
+            mid = f'<p class="sum" style="margin:0">{e(w["sum"])}</p>'
+        if w.get("banner") and not pics:  # バナーは中にリンクを持つので、枠全体はリンクにしない
+            worries += f'<div class="worry"><a class="q" href="{w["page"]}.html" style="color:inherit;text-decoration:none">{e(w["q"])}</a>{mid}<a class="go" href="{w["page"]}.html">{e(w["go"])} →</a></div>'
+        else:
+            worries += f'<a class="worry" href="{w["page"]}.html"><span class="q">{e(w["q"])}</span>{mid}<span class="go">{e(w["go"])} →</span></a>'
     rank = "".join(
         f'<a href="{e(PROD[i]["url"])}" {REL}><span class="no">{n}</span>{img(PROD[i])}<b>{e(PROD[i]["name"])}</b><small>{e(PROD[i]["reason"])}</small><span class="to">{STORE[PROD[i]["store"]]}</span></a>'
         for n, i in enumerate(TOP_RANK, 1))
