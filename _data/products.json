@@ -492,6 +492,71 @@
     "kaigo"
    ],
    "rakuten": "https://hb.afl.rakuten.co.jp/hgc/5b1cf41b.7dec8a8a.5b1cf41c.b7ddf811/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25AE%2589%25E5%25AF%25BF%2520%25E3%2582%25B7%25E3%2583%25A3%25E3%2583%25AF%25E3%2583%25BC%25E3%2583%2599%25E3%2583%25B3%25E3%2583%2581Mini%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25AE%2589%25E5%25AF%25BF%2520%25E3%2582%25B7%25E3%2583%25A3%25E3%2583%25AF%25E3%2583%25BC%25E3%2583%2599%25E3%2583%25B3%25E3%2583%2581Mini%2F"
+  },
+  {
+   "id": "a8-shokurakuzen",
+   "name": "食楽膳（SOMPOの冷凍惣菜）",
+   "cat": "service",
+   "store": "a8",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIWSF+1Y998Y+5VTA+5YJRM",
+   "pixel": "https://www13.a8.net/0.gif?a8mat=4BIWSF+1Y998Y+5VTA+5YJRM",
+   "img": null,
+   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIWSF+1Y998Y+5VTA+5ZEMP\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www24.a8.net/svt/bgt?aid=261222783118&wid=005&eno=01&mid=s00000027451001005000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www17.a8.net/0.gif?a8mat=4BIWSF+1Y998Y+5VTA+5ZEMP\" alt=\"\">",
+   "price": "レギュラー21食 7,380円",
+   "price_note": "税込・送料別（本州・四国・九州800円）・2026年12月22日確認。4食お試し2,460円",
+   "reason": "高齢者向けの冷凍おかず。噛む・飲み込む力に合わせて、ソフト・ムース・ピューレも選べる。",
+   "worries": [
+    "shokuji"
+   ]
+  },
+  {
+   "id": "a8-delipicks",
+   "name": "DELIPICKS（旧CHEFBOX）の冷凍弁当",
+   "cat": "service",
+   "store": "a8",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIWSF+2D53DE+4WD6+60WN6",
+   "pixel": "https://www15.a8.net/0.gif?a8mat=4BIWSF+2D53DE+4WD6+60WN6",
+   "img": null,
+   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIWSF+2D53DE+4WD6+5ZMCH\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www22.a8.net/svt/bgt?aid=261222783143&wid=005&eno=01&mid=s00000022857001006000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=4BIWSF+2D53DE+4WD6+5ZMCH\" alt=\"\">",
+   "price": "定期8食 7,154円",
+   "price_note": "税込・まとめ買い割引後・2026年12月22日確認。配送手数料は都道府県ごとに別（金額はリンク先で確認）",
+   "reason": "シェフ監修の冷凍弁当。レンジで温めるだけで、主菜と副菜がそろう。",
+   "worries": [
+    "shokuji"
+   ],
+   "banner_note": "バナーの「CHEFBOX」は、DELIPICKS の以前の名前です（2024年1月に名称変更）。"
+  },
+  {
+   "id": "a8-greenspoon",
+   "name": "GREEN SPOON（野菜の冷凍スープなど）",
+   "cat": "service",
+   "store": "a8",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIWSF+25EGIA+4H72+6FP1U",
+   "pixel": "https://www16.a8.net/0.gif?a8mat=4BIWSF+25EGIA+4H72+6FP1U",
+   "img": null,
+   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIWSF+25EGIA+4H72+60OXD\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www26.a8.net/svt/bgt?aid=261222783130&wid=005&eno=01&mid=s00000020891001011000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www10.a8.net/0.gif?a8mat=4BIWSF+25EGIA+4H72+60OXD\" alt=\"\">",
+   "price": "8食 1食810円〜",
+   "price_note": "初回・税込・2026年12月22日確認。2回目以降は1食963円〜。定期の送料1,089円（北海道・沖縄を除く）",
+   "reason": "野菜の多い冷凍スープや惣菜。いつもの食事に1品足す使い方に向く。",
+   "worries": [
+    "shokuji"
+   ]
+  },
+  {
+   "id": "a8-tsuklio",
+   "name": "ツクリオ（旧つくりおき.jp）の冷蔵おかず",
+   "cat": "service",
+   "store": "a8",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIWSF+20MZO2+57YO+5YJRM",
+   "pixel": "https://www16.a8.net/0.gif?a8mat=4BIWSF+20MZO2+57YO+5YJRM",
+   "img": null,
+   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIWSF+20MZO2+57YO+614CX\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www22.a8.net/svt/bgt?aid=261222783122&wid=005&eno=01&mid=s00000024360001013000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www17.a8.net/0.gif?a8mat=4BIWSF+20MZO2+57YO+614CX\" alt=\"\">",
+   "price": "2人前×週3食 7,990円",
+   "price_note": "税込・送料無料の表示・2026年12月22日確認。毎週届く定期",
+   "reason": "手作りのおかずが冷蔵で届く。2人前のプランがあり、両親2人暮らしに合わせやすい。",
+   "worries": [
+    "shokuji"
+   ]
   }
  ]
 }

@@ -105,7 +105,7 @@ img{max-width:100%}
 .body table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;font-size:14px;line-height:1.7;border-top:1px solid #e4ddd0;border-left:1px solid #e4ddd0;margin:0 0 20px}
 .body th,.body td{border-right:1px solid #e4ddd0;border-bottom:1px solid #e4ddd0;padding:10px 12px;vertical-align:top;text-align:left}
 .body thead th,.body tr:first-child th{background:#f7f3ec;font-weight:700}
-.body .scroll{overflow-x:auto;margin:0 0 20px}
+.body .scroll{overflow-x:auto;margin:0 0 20px;position:relative}
 .body .scroll table{min-width:640px;margin:0}
 .body .matrix{overflow-x:auto}
 .body .pill{font-weight:700}
@@ -126,8 +126,12 @@ img{max-width:100%}
 .cmp-head .thumb{height:120px}
 .cmp-head b{font-size:13px;line-height:1.5}
 .cmp .btn{width:100%}
+.cmp .price{display:block;font-size:16px;font-weight:700;color:#47603f;line-height:1.4}
+.cmp .pnote{display:block;font-size:11px;color:#6b6358;line-height:1.6;margin-top:4px}
 .pick{display:flex;flex-wrap:wrap;gap:28px;padding:28px 0;border-bottom:1px solid #e4ddd0}
 .pick .thumb{flex:0 0 200px;height:200px;border:1px solid #efe9de}
+.pick-ban{flex:0 0 240px}
+.cmp-head .banner{max-width:100%}
 .pick .txt{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:8px}
 .pick .txt h3{margin:0;font-size:19px}
 .pick .txt p{margin:0}

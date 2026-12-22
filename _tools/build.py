@@ -30,7 +30,8 @@ WORRIES = [
     dict(page="tsumazuki", q="「夜の廊下や玄関の段差が気になる」", pics=["B08L9LWWTX", "B07DWZQT9H"], go="2商品を比較"),
     dict(page="loupe", q="「小さい字が読みにくそう」", pics=["B07QL4685N"], go="拡大鏡の種類を比較"),
     dict(page="bousai", q="「地震の備えがない」", pics=["B0F59PMG26", "B0BMQ49713", "B0969GFR88"], go="防災の4つを比較"),
-    dict(page="watch", q="「電話に出ない日がある」", pics=[], banner="a8-manoma", sum="電話・センサー・カメラ・訪問の4つを、負担と向く家庭で比べます。", go="見守りの始め方"),
+    dict(page="watch", q="「電話に出ない日がある」", pics=[], banner="a8-manoma", ph="見守り", sum="電話・センサー・カメラ・訪問の4つを、負担と向く家庭で比べます。", go="見守りの始め方"),
+    dict(page="shokuji", q="「ちゃんと食べているか心配」", pics=[], banner="a8-shokurakuzen", ph="宅配食", go="宅配食4社を比較"),
     dict(page="care", q="「介護が始まった」", pics=["B0CYSTBV3D", "B001GZICWQ", "B0G1R8JS76"], go="介護用品の選び方"),
 ]
 READS = ["checklist", "newyear", "gift", "standard"]  # 読みもの
@@ -53,12 +54,17 @@ def load_pages():
     return pages
 
 
+def visual(p):
+    """商品は画像、案件は公式バナー"""
+    return img(p) if p.get("img") else banner(p)
+
+
 def img(p, cls="thumb", style=""):
     return f'<div class="{cls}"{style}><img src="{e(p["img"])}" alt="{e(p["name"])}" loading="lazy"></div>'
 
 
 def pixel(p):
-    return f'<img src="{e(p["pixel"])}" width="1" height="1" alt="" style="position:absolute">' if p.get("pixel") else ""
+    return f'<img src="{e(p["pixel"])}" width="1" height="1" alt="">' if p.get("pixel") else ""
 
 
 def price_html(p):
@@ -108,7 +114,7 @@ def compare_block(spec):
     ids = spec["ids"]
     w = int(84 / len(ids))
     head = '<th scope="col" style="width:16%;background:#fff"></th>' + "".join(
-        f'<th scope="col" style="width:{w}%"><div class="cmp-head">{img(PROD[i])}<b>{e(PROD[i]["name"])}</b></div></th>' for i in ids)
+        f'<th scope="col" style="width:{w}%"><div class="cmp-head">{visual(PROD[i])}<b>{e(PROD[i]["name"])}</b></div></th>' for i in ids)
     rows = "".join(f'<tr><th scope="row">{e(r[0])}</th>' + "".join(f"<td>{e(c)}</td>" for c in r[1]) + "</tr>" for r in spec["rows"])
     rows += '<tr><th scope="row">価格</th>' + "".join(f"<td>{price_html(PROD[i])}</td>" for i in ids) + "</tr>"
     rows += '<tr><th scope="row"></th>' + "".join(f"<td>{btn(PROD[i])}</td>" for i in ids) + "</tr>"
@@ -117,9 +123,10 @@ def compare_block(spec):
 
 def pick_block(spec):
     p = PROD[spec["id"]]
-    return (f'<div class="pick">{img(p)}<div class="txt"><span class="kicker">{e(spec["label"])}</span>'
+    vis = img(p) if p.get("img") else f'<div class="pick-ban">{banner(p)}</div>'
+    return (f'<div class="pick">{vis}<div class="txt"><span class="kicker">{e(spec["label"])}</span>'
             f'<h3>{e(p["name"])}</h3><p>{e(spec["text"])}</p>'
-            f'<p class="chk">帰省のときに確かめる：{e(spec["check"])}</p>{btn(p, STORE[p["store"]].replace("見る", "価格を見る"))}</div></div>')
+            f'<p class="chk">帰省のときに確かめる：{e(spec["check"])}</p>{btn(p, "公式サイトで料金を見る" if p["store"] == "a8" else STORE[p["store"]].replace("見る", "価格を見る"))}</div></div>')
 
 
 def render_body(body):
@@ -186,7 +193,7 @@ def content_page(page, pages):
     info = (f'<b>このページについて</b><br>{"紹介している商品：" + str(n) + "点<br>" if n else ""}'
             '価格は確認日つきで掲載し、それ以外はリンク先で確認する形です<br>広告リンクを含みます（詳しくはページ下部）')
     others = [w for w in WORRIES if w["page"] != page["name"]]
-    rel_w = "".join(f'<a href="{w["page"]}.html">{img(PROD[w["pics"][0]]) if w["pics"] else "<div class=ph>見守り</div>"}<span>{e(w["q"])}</span></a>' for w in others[:4])
+    rel_w = "".join(f'<a href="{w["page"]}.html">{img(PROD[w["pics"][0]]) if w["pics"] else "<div class=ph>" + w.get("ph", "") + "</div>"}<span>{e(w["q"])}</span></a>' for w in others[:4])
     rel_r = "".join(f'<a href="{r}.html">{thumb_of(pages[r])}<span>{e(pages[r]["h1"])}</span></a>' for r in READS if r != page["name"])
     main = f"""<div class="wrap crumbs"><a href="index.html">トップ</a><span>›</span><span>{kind}</span><span>›</span><span>{e(page["h1"])}</span></div>
 <div class="wrap"><div class="page-head"><div class="txt"><span class="kicker">{kind}</span><h1>{e(page["h1"])}</h1><p>{page["lead"]}</p></div><div class="info">{info}</div></div></div>
