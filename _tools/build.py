@@ -35,6 +35,7 @@ WORRIES = [
     dict(page="denwa", q="「詐欺の電話が心配」", pics=["B09SYPZ373", "B0CJHQ6983"], go="防犯電話機を比較"),
     dict(page="kikoe", q="「テレビの音が大きくなった」", pics=["B084HXX12J"], go="手元スピーカーと集音器を比較"),
     dict(page="kusuri", q="「薬を飲み忘れていないか心配」", pics=["B0D4YTSSRF", "B0D89TMWC4"], go="お薬カレンダーとアラームを比較"),
+    dict(page="katazuke", q="「実家の物が多すぎる」", pics=[], banner="a8-poimitsu", ph="片付け", go="片付けの頼み方を比べる"),
     dict(page="care", q="「介護が始まった」", pics=["B0CYSTBV3D", "B001GZICWQ", "B0G1R8JS76"], go="介護用品の選び方"),
 ]
 GA_ID = "G-0H92XFE1BY"  # GA4 測定ID

@@ -663,6 +663,22 @@
     "kusuri"
    ],
    "rakuten": "https://hb.afl.rakuten.co.jp/hgc/5b1cf41b.7dec8a8a.5b1cf41c.b7ddf811/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%2589%25E3%2583%25AA%25E3%2583%2586%25E3%2583%2583%25E3%2582%25AF%2520%25E3%2581%258A%25E8%2596%25AC%25E3%2582%25A2%25E3%2583%25A9%25E3%2583%25BC%25E3%2583%25A0%2520%25E3%2582%25AB%25E3%2583%25AC%25E3%2583%25B3%25E3%2583%2580%25E3%2583%25BC%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%2589%25E3%2583%25AA%25E3%2583%2586%25E3%2583%2583%25E3%2582%25AF%2520%25E3%2581%258A%25E8%2596%25AC%25E3%2582%25A2%25E3%2583%25A9%25E3%2583%25BC%25E3%2583%25A0%2520%25E3%2582%25AB%25E3%2583%25AC%25E3%2583%25B3%25E3%2583%2580%25E3%2583%25BC%2F"
+  },
+  {
+   "id": "a8-poimitsu",
+   "name": "ぽいみつ（不用品回収の無料一括見積もり）",
+   "cat": "service",
+   "store": "a8",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIWSG+3R5I6Q+5Y1K+5YZ76",
+   "pixel": "https://www12.a8.net/0.gif?a8mat=4BIWSG+3R5I6Q+5Y1K+5YZ76",
+   "img": null,
+   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIWSG+3R5I6Q+5Y1K+5ZEMP\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www24.a8.net/svt/bgt?aid=261222784227&wid=005&eno=01&mid=s00000027740001005000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www12.a8.net/0.gif?a8mat=4BIWSG+3R5I6Q+5Y1K+5ZEMP\" alt=\"\">",
+   "price": "見積もり依頼は無料",
+   "price_note": "2026年12月22日に公式サイトで確認。作業料金は依頼する業者の見積もりによる",
+   "reason": "住所と量を一度入力すると、対応できる提携業者が見積もりに来る。見積もり後に申し込むかは自由。全国対応。",
+   "worries": [
+    "katazuke"
+   ]
   }
  ]
 }
