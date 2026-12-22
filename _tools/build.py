@@ -34,6 +34,7 @@ WORRIES = [
     dict(page="shokuji", q="「ちゃんと食べているか心配」", pics=[], banner="a8-shokurakuzen", ph="宅配食", go="宅配食4社を比較"),
     dict(page="care", q="「介護が始まった」", pics=["B0CYSTBV3D", "B001GZICWQ", "B0G1R8JS76"], go="介護用品の選び方"),
 ]
+GA_ID = "G-0H92XFE1BY"  # GA4 測定ID
 READS = ["checklist", "newyear", "gift", "standard"]  # 読みもの
 TOP_RANK = ["B0FHVYQR8H", "B0CPY9WBDV", "B0D8HJTJPP", "B08L9LWWTX", "B07QL4685N"]
 STORE = {"amazon": "Amazonで見る", "rakuten": "楽天市場で見る", "a8": "公式サイトを見る"}
@@ -152,6 +153,8 @@ def layout(name, title, desc, main, canonical=None):
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
 <meta name="google-site-verification" content="TYxn7cLTBYkx8TDolJTxqknTQWETa7dTB6_sNdVpRcA">
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Zen+Old+Mincho:wght@600;700&amp;display=swap" rel="stylesheet">
@@ -170,7 +173,7 @@ def layout(name, title, desc, main, canonical=None):
 {main}
 <footer class="site-foot"><div class="wrap">
 <b>{SITE}</b>
-<nav aria-label="気がかり">{foot}<a href="products.html">全商品</a><a href="standard.html">紹介基準</a></nav>
+<nav aria-label="気がかり">{foot}<a href="products.html">全商品</a><a href="standard.html">紹介基準</a><a href="privacy.html">プライバシーポリシー</a></nav>
 <span>当サイトには広告・アフィリエイトリンク（PR）が含まれます。リンク先で購入されると運営者に報酬が支払われることがあります。価格・在庫・条件はリンク先でご確認ください。</span>
 <span>Amazonのアソシエイトとして、{SITE}は適格販売により収入を得ています。</span>
 <span>運営方針：効能効果をうたわず、選び方と確認手順を中心に掲載します。情報は掲載時点のもので、変更される場合があります。</span>
