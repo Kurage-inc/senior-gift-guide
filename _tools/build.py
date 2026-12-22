@@ -1,0 +1,269 @@
+#!/usr/bin/env python3
+"""親の暮らし見守りガイド：全ページを生成する。
+
+  python3 _tools/build.py
+
+- 商品は data/products.json の1か所で管理する（画像・リンク・理由・価格）。
+- 記事の本文は _content/<ページ名>.html。先頭の <!--meta {...} --> がタイトル等。
+- 本文の中に書ける差し込み：
+    <!--products:ID,ID-->     商品カード（画像なしの商品は文字の紹介枠）
+    <!--compare {...} -->     画像付き比較表 {"ids":[..],"rows":[["見出し",[各列..]],..]}
+    <!--pick {...} -->        1点ずつの理由 {"id","label","text","check"}
+- トップ（index.html）・商品一覧（products.html）・sitemap.xml はこのファイルの中で組み立てる。
+"""
+import html
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BASE = "https://kurage-inc.github.io/senior-gift-guide/"
+SITE = "親の暮らし見守りガイド"
+
+DATA = json.loads((ROOT / "_data/products.json").read_text())
+CATS = dict(DATA["categories"])
+PROD = {p["id"]: p for p in DATA["products"]}
+
+# 気がかり（トップの主役）。page は content/ のページ名
+WORRIES = [
+    dict(page="samui", q="「実家が寒い」", pics=["B0FHVYQR8H", "B0CPY9WBDV", "B0D8HJTJPP"], go="4商品を比較"),
+    dict(page="tsumazuki", q="「夜の廊下や玄関の段差が気になる」", pics=["B08L9LWWTX", "B07DWZQT9H"], go="2商品を比較"),
+    dict(page="loupe", q="「小さい字が読みにくそう」", pics=["B07QL4685N"], go="拡大鏡の種類を比較"),
+    dict(page="bousai", q="「地震の備えがない」", pics=["B0F59PMG26", "B0BMQ49713", "B0969GFR88"], go="防災の4つを比較"),
+    dict(page="watch", q="「電話に出ない日がある」", pics=[], sum="電話・センサー・カメラ・訪問の4つを、負担と向く家庭で比べます。", go="見守りの始め方"),
+    dict(page="care", q="「介護が始まった」", pics=["rakuten-lifree", "B08ZHPLT2B", "B07YLQWF2L"], go="介護用品の選び方"),
+]
+READS = ["checklist", "newyear", "gift", "standard"]  # 読みもの
+TOP_RANK = ["B0FHVYQR8H", "B0CPY9WBDV", "B0D8HJTJPP", "B08L9LWWTX", "B07QL4685N"]
+STORE = {"amazon": "Amazonで見る", "rakuten": "楽天市場で見る", "a8": "公式サイトを見る"}
+REL = 'rel="nofollow sponsored noopener" target="_blank"'
+
+e = html.escape
+
+
+def load_pages():
+    pages = {}
+    for f in sorted((ROOT / "_content").glob("*.html")):
+        s = f.read_text()
+        m = re.match(r"<!--meta (\{.*?\}) -->\n", s, re.S)
+        meta = json.loads(m.group(1))
+        meta["body"] = s[m.end():]
+        meta["name"] = f.stem
+        pages[f.stem] = meta
+    return pages
+
+
+def img(p, cls="thumb", style=""):
+    return f'<div class="{cls}"{style}><img src="{e(p["img"])}" alt="{e(p["name"])}" loading="lazy"></div>'
+
+
+def pixel(p):
+    return f'<img src="{e(p["pixel"])}" width="1" height="1" alt="" style="position:absolute">' if p.get("pixel") else ""
+
+
+def price_html(p):
+    if p.get("price"):
+        return f'<span class="price">{e(p["price"])}</span><span class="pnote">{e(p.get("price_note", ""))}</span>'
+    return '<span class="pnote">価格・在庫はリンク先で確認</span>'
+
+
+def btn(p, label=None, cls="btn"):
+    return f'<a class="{cls}" href="{e(p["url"])}" {REL}>{label or STORE[p["store"]]}</a>{pixel(p)}'
+
+
+def card(p):
+    return (f'<article class="pcard" data-cat="{p["cat"]}" data-text="{e(p["name"] + " " + CATS[p["cat"]] + " " + p["reason"])}">'
+            f'<a href="{e(p["url"])}" {REL} tabindex="-1" aria-hidden="true">{img(p)}</a>'
+            f'<span class="cat">{CATS[p["cat"]]}</span><h3><a href="{e(p["url"])}" {REL}>{e(p["name"])}</a></h3>'
+            f'{price_html(p)}<p class="why" style="margin:0">{e(p["reason"])}</p>{btn(p)}</article>')
+
+
+def tcard(p, detailed=True):
+    text = p["detail"] if detailed and p.get("detail") else e(p["reason"])
+    return (f'<article class="tcard" data-cat="{p["cat"]}" data-text="{e(p["name"] + " " + CATS[p["cat"]] + " " + p["reason"])}">'
+            f'<span class="cat">{CATS[p["cat"]]}</span><h3>{e(p["name"])}</h3>{price_html(p)}'
+            f'<p class="why" style="margin:0">{text}</p>{btn(p)}</article>')
+
+
+def products_block(ids):
+    ps = [PROD[i] for i in ids]
+    out = ""
+    withimg = [p for p in ps if p.get("img")]
+    if withimg:
+        out += '<div class="grid">' + "".join(card(p) for p in withimg) + "</div>"
+    out += "".join(tcard(p) for p in ps if not p.get("img"))
+    return out
+
+
+def compare_block(spec):
+    ids = spec["ids"]
+    w = int(84 / len(ids))
+    head = '<th scope="col" style="width:16%;background:#fff"></th>' + "".join(
+        f'<th scope="col" style="width:{w}%"><div class="cmp-head">{img(PROD[i])}<b>{e(PROD[i]["name"])}</b></div></th>' for i in ids)
+    rows = "".join(f'<tr><th scope="row">{e(r[0])}</th>' + "".join(f"<td>{e(c)}</td>" for c in r[1]) + "</tr>" for r in spec["rows"])
+    rows += '<tr><th scope="row">価格</th>' + "".join(f"<td>{price_html(PROD[i])}</td>" for i in ids) + "</tr>"
+    rows += '<tr><th scope="row"></th>' + "".join(f"<td>{btn(PROD[i])}</td>" for i in ids) + "</tr>"
+    return f'<div class="scroll cmp"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+
+
+def pick_block(spec):
+    p = PROD[spec["id"]]
+    return (f'<div class="pick">{img(p)}<div class="txt"><span class="kicker">{e(spec["label"])}</span>'
+            f'<h3>{e(p["name"])}</h3><p>{e(spec["text"])}</p>'
+            f'<p class="chk">帰省のときに確かめる：{e(spec["check"])}</p>{btn(p, STORE[p["store"]].replace("見る", "価格を見る"))}</div></div>')
+
+
+def render_body(body):
+    body = re.sub(r"<!--products:([^>]*?)-->", lambda m: products_block(m.group(1).split(",")), body)
+    body = re.sub(r"<!--compare (\{.*?\}) -->", lambda m: compare_block(json.loads(m.group(1))), body, flags=re.S)
+    body = re.sub(r"<!--pick (\{.*?\}) -->", lambda m: pick_block(json.loads(m.group(1))), body, flags=re.S)
+    # 素の表は横スクロール枠に入れる（スマホで崩れないように）
+    body = re.sub(r"(?s)(?<!<div class=\"matrix\">)(?<!cmp\">)<table(?: class=\"cmp\")?>(.*?)</table>",
+                  lambda m: f'<div class="scroll"><table>{m.group(1)}</table></div>', body)
+    return body
+
+
+def layout(name, title, desc, main, canonical=None):
+    nav = "".join(f'<a href="products.html#cat-{k}">{v}</a>' for k, v in CATS.items())
+    foot = "".join(f'<a href="{w["page"]}.html">{w["q"].strip("「」")}</a>' for w in WORRIES)
+    url = BASE + (canonical if canonical is not None else f"{name}.html")
+    return f"""<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Zen+Old+Mincho:wght@600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>離れて暮らす親の暮らし用品を、比べて選ぶ</span><span>価格・条件は確認日つきで掲載</span></div></div>
+<header class="site-head">
+<div class="wrap head-row">
+<a class="logo" href="index.html"><b>{SITE}</b><small>帰省で気づいた“気がかり”から選ぶ</small></a>
+<form class="search" action="products.html" method="get" role="search"><label class="sr" for="q">サイト内の商品を探す</label><input id="q" name="q" type="search" placeholder="商品名・カテゴリで探す（例：毛布、防災、拡大鏡）"><button type="submit">検索</button></form>
+<nav class="head-links" aria-label="サイト案内"><a href="index.html#worry">気がかりから探す</a><a href="standard.html">紹介基準</a><a href="products.html">全商品</a></nav>
+</div>
+<nav class="catnav" aria-label="カテゴリ"><div class="wrap">{nav}</div></nav>
+</header>
+{main}
+<footer class="site-foot"><div class="wrap">
+<b>{SITE}</b>
+<nav aria-label="気がかり">{foot}<a href="products.html">全商品</a><a href="standard.html">紹介基準</a></nav>
+<span>当サイトには広告・アフィリエイトリンク（PR）が含まれます。リンク先で購入されると運営者に報酬が支払われることがあります。価格・在庫・条件はリンク先でご確認ください。</span>
+<span>Amazonのアソシエイトとして、{SITE}は適格販売により収入を得ています。</span>
+<span>運営方針：効能効果をうたわず、選び方と確認手順を中心に掲載します。情報は掲載時点のもので、変更される場合があります。</span>
+</div></footer>
+</body>
+</html>
+"""
+
+
+def thumb_of(page):
+    t = page.get("thumb")
+    if t and PROD[t].get("img"):
+        return img(PROD[t])
+    return '<div class="ph">紹介<br>基準</div>'
+
+
+def content_page(page, pages):
+    kind = "気がかりから探す" if page["kind"] == "worry" else "読みもの"
+    n = len(set(re.findall(r'"id":"([^"]+)"', page["body"])) | {i for m in re.findall(r"<!--products:([^>]*?)-->", page["body"]) for i in m.split(",")})
+    info = (f'<b>このページについて</b><br>{"紹介している商品：" + str(n) + "点<br>" if n else ""}'
+            '価格は確認日つきで掲載し、それ以外はリンク先で確認する形です<br>広告リンクを含みます（詳しくはページ下部）')
+    others = [w for w in WORRIES if w["page"] != page["name"]]
+    rel_w = "".join(f'<a href="{w["page"]}.html">{img(PROD[w["pics"][0]]) if w["pics"] else "<div class=ph>見守り</div>"}<span>{e(w["q"])}</span></a>' for w in others[:4])
+    rel_r = "".join(f'<a href="{r}.html">{thumb_of(pages[r])}<span>{e(pages[r]["h1"])}</span></a>' for r in READS if r != page["name"])
+    main = f"""<div class="wrap crumbs"><a href="index.html">トップ</a><span>›</span><span>{kind}</span><span>›</span><span>{e(page["h1"])}</span></div>
+<div class="wrap"><div class="page-head"><div class="txt"><span class="kicker">{kind}</span><h1>{e(page["h1"])}</h1><p>{page["lead"]}</p></div><div class="info">{info}</div></div></div>
+<main class="wrap"><div class="body">
+{render_body(page["body"])}
+</div>
+<div class="related"><div><h2>ほかの気がかり</h2>{rel_w}</div><div><h2>読みもの</h2>{rel_r}</div></div>
+</main>"""
+    return layout(page["name"], f'{page["title"]}｜{SITE}', page["description"], main)
+
+
+def index_page(pages):
+    hero_ids = ["B0FHVYQR8H", "B0CPY9WBDV", "B0D8HJTJPP", "B0FPWVQ4LB"]
+    hero = "".join(img(PROD[i]) for i in hero_ids)
+    side = "".join(
+        f'<a href="{n}.html">{img(PROD[t])}<div><span class="kicker">特集</span><b>{e(pages[n]["h1"])}</b><small>{e(sub)}</small></div></a>'
+        for n, t, sub in [("bousai", "B0F59PMG26", "非常食・水・トイレ・電源"), ("checklist", "B0079T453S", "帰省のときに見る26品")])
+    worries = ""
+    for w in WORRIES:
+        pics = "".join(img(PROD[i]) for i in w["pics"])
+        mid = f'<div class="pics">{pics}</div>' if pics else f'<p class="sum" style="margin:0">{e(w["sum"])}</p>'
+        worries += f'<a class="worry" href="{w["page"]}.html"><span class="q">{e(w["q"])}</span>{mid}<span class="go">{e(w["go"])} →</span></a>'
+    rank = "".join(
+        f'<a href="{e(PROD[i]["url"])}" {REL}><span class="no">{n}</span>{img(PROD[i])}<b>{e(PROD[i]["name"])}</b><small>{e(PROD[i]["reason"])}</small><span class="to">{STORE[PROD[i]["store"]]}</span></a>'
+        for n, i in enumerate(TOP_RANK, 1))
+    cats = ""
+    for k, v in CATS.items():
+        ps = [p for p in DATA["products"] if p["cat"] == k]
+        rep = next((p for p in ps if p.get("img")), None)
+        th = img(rep) if rep else '<div class="thumb mincho" style="background:#f2e6d6;color:#a85f3f;font-weight:700;font-size:11px;text-align:center;line-height:1.3">見守り<br>訪問</div>'
+        cats += f'<a href="products.html#cat-{k}">{th}<span>{v}<small>{len(ps)}点</small></span></a>'
+    reads = "".join(f'<a href="{r}.html">{thumb_of(pages[r]) if pages[r].get("thumb") else "<div class=ph>紹介<br>基準</div>"}<div><b>{e(pages[r]["h1"])}</b><small>{e(pages[r]["description"][:46])}…</small></div></a>' for r in READS)
+    main = f"""<main>
+<section class="wrap feature">
+<a class="hero" href="samui.html"><div class="txt"><span class="kicker">特集　年末年始の帰省前に</span><span class="ttl">実家の冬支度、<br>足元と寝床から。</span><span>部屋全体を暖める前に、親が長くいる場所を確かめる。電気を使うもの・使わないものを並べて比べました。</span><span class="btn">4商品を比較する</span></div><div class="pics">{hero}</div></a>
+<div class="sidefeat">{side}</div>
+</section>
+<section class="wrap section" id="worry"><div class="sec-head"><h2>気がかりから探す</h2><span>帰省のとき、こんなことに気づいたら</span></div><div class="worries">{worries}</div></section>
+<section class="wrap section"><div class="sec-head"><h2>この冬の定番</h2><span>編集部が紹介基準で選んだ5点</span></div><div class="rank">{rank}</div></section>
+<section class="wrap section"><div class="sec-head"><h2>カテゴリから探す</h2><span>全{len(PROD)}点</span></div><div class="cats">{cats}</div></section>
+<section class="wrap section"><div class="two"><div class="main reads"><div class="sec-head"><h2>読みもの</h2></div>{reads}</div>
+<aside class="criteria"><h2>このサイトが載せる基準</h2><p>次の5つを公式情報で確かめられた商品だけを載せています。</p><ol><li>向く家庭・向かない家庭</li><li>送料や月額を含めた総額</li><li>やめ方（返品・解約）</li><li>確認日と公式の出典</li><li>広告であることの表示</li></ol><a href="standard.html">紹介基準と、家族で決める1枚 →</a></aside></div></section>
+</main>"""
+    return layout("index", f"{SITE}｜帰省で気づいた気がかりから選ぶ、親の暮らし用品", "離れて暮らす親の家で気づいた「寒い」「段差」「字が読みにくい」などの気がかりから、暮らしの道具・見守り・介護用品・防災用品を比べて選べるガイドです。", main, canonical="")
+
+
+def products_page():
+    secs = ""
+    for k, v in CATS.items():
+        ps = [p for p in DATA["products"] if p["cat"] == k]
+        g = "".join(card(p) for p in ps if p.get("img"))
+        t = "".join(tcard(p, detailed=False) for p in ps if not p.get("img"))
+        secs += f'<section class="cat-sec section" id="cat-{k}" data-cat="{k}" style="padding-top:40px"><div class="sec-head"><h2>{v}</h2><span>{len(ps)}点</span></div>{"<div class=grid>" + g + "</div>" if g else ""}{t}</section>'
+    btns = '<button type="button" data-f="all" aria-pressed="true">すべて</button>' + "".join(f'<button type="button" data-f="{k}" aria-pressed="false">{v}</button>' for k, v in CATS.items())
+    main = f"""<div class="wrap crumbs"><a href="index.html">トップ</a><span>›</span><span>全商品</span></div>
+<div class="wrap"><div class="page-head"><div class="txt"><span class="kicker">全商品</span><h1>紹介している商品の一覧</h1><p>どの記事で紹介した商品も、ここにまとめています。なぜその商品なのかは、各「気がかり」のページで比べています。</p></div></div>
+<div class="filters" role="group" aria-label="カテゴリで絞り込む">{btns}</div><p class="hit" id="hit" aria-live="polite"></p></div>
+<main class="wrap">{secs}</main>
+<script>
+(function(){{
+var items=[].slice.call(document.querySelectorAll('.pcard,.tcard')),secs=[].slice.call(document.querySelectorAll('.cat-sec')),hit=document.getElementById('hit');
+function apply(cat,q){{var n=0;items.forEach(function(c){{var ok=(cat==='all'||c.dataset.cat===cat)&&(!q||c.dataset.text.indexOf(q)>=0);c.style.display=ok?'':'none';if(ok)n++;}});
+secs.forEach(function(s){{var v=[].some.call(s.querySelectorAll('.pcard,.tcard'),function(c){{return c.style.display!=='none';}});s.style.display=v?'':'none';}});
+hit.textContent=q?('「'+q+'」に合う商品：'+n+'点'):'';}}
+var q=new URLSearchParams(location.search).get('q')||'';if(q){{document.getElementById('q').value=q;}}
+document.querySelectorAll('[data-f]').forEach(function(b){{b.addEventListener('click',function(){{document.querySelectorAll('[data-f]').forEach(function(x){{x.setAttribute('aria-pressed',x===b?'true':'false');}});apply(b.dataset.f,q);}});}});
+apply('all',q);
+}})();
+</script>"""
+    return layout("products", f"紹介している商品の一覧｜{SITE}", "親の暮らし見守りガイドで紹介している、見守り・介護用品・暮らしの道具・贈り物・防災用品・サービスの一覧です。", main)
+
+
+def main():
+    pages = load_pages()
+    out = {"index.html": index_page(pages), "products.html": products_page()}
+    for n, p in pages.items():
+        out[f"{n}.html"] = content_page(p, pages)
+    for f, s in out.items():
+        (ROOT / f).write_text(s)
+    urls = [""] + [f for f in sorted(out) if f != "index.html"]
+    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                      + "".join(f"<url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    # 画像のない商品カード・空の枠が出ていないかの簡易確認
+    for f, s in out.items():
+        assert "noimg" not in s, f
+    print("built:", ", ".join(sorted(out)))
+
+
+if __name__ == "__main__":
+    main()

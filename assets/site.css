@@ -1,0 +1,185 @@
+/* 親の暮らし見守りガイド 共通スタイル（tools/build.py が全ページに読み込む） */
+*{box-sizing:border-box}
+body{margin:0;background:#fdfbf7;color:#3f3a33;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;font-size:15px;line-height:1.8}
+a{color:#3f5a38}a:hover{color:#2c4227}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.mincho{font-family:"Zen Old Mincho","Hiragino Mincho ProN",serif}
+.sr{position:absolute;left:-9999px}
+
+/* ヘッダー */
+.topbar{background:#55704e;color:#f3efe6;font-size:12px}
+.topbar .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:7px;padding-bottom:7px}
+.site-head{background:#fff;border-bottom:1px solid #e4ddd0}
+.head-row{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+.logo{text-decoration:none;color:#3f3a33;display:flex;flex-direction:column;gap:2px;line-height:1.4}
+.logo b{font-family:"Zen Old Mincho",serif;font-size:24px;letter-spacing:.04em}
+.logo small{font-size:11px;color:#6b6358}
+.search{flex:1 1 360px;display:flex;min-width:0}
+.search input{flex:1;min-width:0;height:44px;border:2px solid #5c7a56;border-right:0;padding:0 14px;font-size:14px;font-family:inherit;border-radius:3px 0 0 3px}
+.search button{height:44px;padding:0 22px;border:0;background:#5c7a56;color:#fff;font-weight:700;font-family:inherit;font-size:14px;border-radius:0 3px 3px 0;cursor:pointer}
+.head-links{display:flex;gap:18px;font-size:13px}
+.catnav{border-top:1px solid #efe9de}
+.catnav .wrap{display:flex;flex-wrap:wrap;font-size:14px;font-weight:500}
+.catnav a{padding:12px 18px;text-decoration:none;color:#3f3a33}
+.catnav a:first-child{padding-left:0}
+.catnav a:hover{color:#a85f3f}
+
+/* 見出し・共通部品 */
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:2px solid #3f3a33;padding-bottom:10px;margin:0 0 20px}
+.sec-head h2{font-family:"Zen Old Mincho",serif;font-size:26px;margin:0;letter-spacing:.02em}
+.sec-head span{font-size:13px;color:#6b6358}
+.section{padding-top:56px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;background:#5c7a56;color:#fff;text-decoration:none;font-weight:700;font-size:14px;border-radius:3px}
+.btn:hover{background:#47603f;color:#fff}
+.kicker{font-size:12px;font-weight:700;color:#a85f3f;letter-spacing:.12em}
+.thumb{background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:contain}
+
+/* トップ：特集 */
+.feature{display:flex;flex-wrap:wrap;gap:16px;padding-top:28px}
+.hero{flex:999 1 640px;min-width:0;text-decoration:none;color:#3f3a33;background:#f2e6d6;display:flex;flex-wrap:wrap}
+.hero .txt{flex:1 1 300px;padding:36px 36px 32px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.hero .ttl{font-family:"Zen Old Mincho",serif;font-size:36px;font-weight:700;line-height:1.35}
+.hero .btn{align-self:flex-start;margin-top:6px}
+.hero .pics{flex:1 1 280px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:16px}
+.hero .pics .thumb{aspect-ratio:1/1}
+.sidefeat{flex:1 1 280px;display:flex;flex-direction:column;gap:16px}
+.sidefeat a{flex:1;text-decoration:none;color:#3f3a33;background:#fff;border:1px solid #e4ddd0;display:flex;gap:14px;padding:16px;align-items:center}
+.sidefeat a:hover{border-color:#5c7a56}
+.sidefeat .thumb{width:96px;height:96px;flex:none}
+.sidefeat b{display:block;font-size:15px;line-height:1.5}
+.sidefeat small{font-size:12px;color:#6b6358}
+
+/* トップ：気がかり */
+.worries{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.worry{text-decoration:none;color:#3f3a33;background:#fff;border:1px solid #e4ddd0;display:flex;flex-direction:column;gap:12px;padding:18px}
+.worry:hover{border-color:#5c7a56}
+.worry .q{font-family:"Zen Old Mincho",serif;font-size:20px;font-weight:700;line-height:1.5}
+.worry .pics{display:flex;gap:6px}
+.worry .pics .thumb{width:64px;height:64px;border:1px solid #efe9de}
+.worry .sum{font-size:13px;line-height:1.7;color:#6b6358}
+.worry .go{font-size:13px;color:#47603f;font-weight:700;margin-top:auto}
+
+/* トップ：ランキング・カテゴリ */
+.rank{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));border-left:1px solid #e4ddd0;border-top:1px solid #e4ddd0}
+.rank a{text-decoration:none;color:#3f3a33;background:#fff;border-right:1px solid #e4ddd0;border-bottom:1px solid #e4ddd0;padding:16px;display:flex;flex-direction:column;gap:8px}
+.rank a:hover{background:#faf7f1}
+.rank .no{font-family:"Zen Old Mincho",serif;font-size:22px;font-weight:700;color:#a85f3f;line-height:1}
+.rank .thumb{aspect-ratio:1/1}
+.rank b{font-size:14px;line-height:1.5}
+.rank small{font-size:12px;line-height:1.6;color:#6b6358}
+.rank .to{font-size:13px;color:#47603f;font-weight:700;margin-top:auto}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.cats a{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e4ddd0;padding:10px 12px;text-decoration:none;color:#3f3a33;font-weight:700;font-size:14px;line-height:1.4}
+.cats a:hover{border-color:#5c7a56}
+.cats .thumb{width:52px;height:52px;flex:none}
+.cats small{display:block;font-weight:400;font-size:12px;color:#6b6358}
+.two{display:flex;flex-wrap:wrap;gap:40px}
+.two>.main{flex:999 1 560px;min-width:0}
+.two>aside{flex:1 1 300px;align-self:flex-start}
+.reads a{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid #e4ddd0;text-decoration:none;color:#3f3a33}
+.reads a:hover b{color:#a85f3f}
+.reads .thumb{width:72px;height:72px;flex:none;border:1px solid #efe9de}
+.reads .ph{width:72px;height:72px;flex:none;background:#f2e6d6;display:flex;align-items:center;justify-content:center;font-family:"Zen Old Mincho",serif;font-weight:700;color:#a85f3f;font-size:13px;text-align:center;line-height:1.3}
+.reads b{display:block;font-size:16px;line-height:1.5}
+.reads small{font-size:12px;color:#6b6358}
+.criteria{background:#fff;border:1px solid #e4ddd0;padding:24px}
+.criteria h2{font-family:"Zen Old Mincho",serif;font-size:19px;margin:0 0 10px}
+.criteria p{font-size:13px;margin:0 0 6px}
+.criteria ol{margin:0 0 12px;padding-left:20px;font-size:13px;line-height:2}
+.criteria a{font-size:13px;font-weight:700}
+
+/* 記事ページ */
+.crumbs{padding-top:16px;font-size:12px;color:#6b6358;display:flex;gap:8px;flex-wrap:wrap}
+.page-head{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;border-bottom:2px solid #3f3a33;padding:20px 0 24px}
+.page-head .txt{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.page-head h1{margin:0;font-family:"Zen Old Mincho",serif;font-size:38px;line-height:1.35}
+.page-head p{margin:0;font-size:15px;line-height:1.9}
+.page-head .info{flex:1 1 260px;background:#fff;border:1px solid #e4ddd0;padding:16px 18px;font-size:12px;line-height:1.8;color:#6b6358}
+.page-head .info b{color:#3f3a33;font-size:13px}
+.body{max-width:900px;padding-top:12px}
+.body h2{font-family:"Zen Old Mincho",serif;font-size:24px;margin:48px 0 16px;padding-bottom:8px;border-bottom:1px solid #d9d0bf}
+.body h3{font-size:18px;margin:28px 0 8px}
+.body p{margin:0 0 14px}
+.body table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;font-size:14px;line-height:1.7;border-top:1px solid #e4ddd0;border-left:1px solid #e4ddd0;margin:0 0 20px}
+.body th,.body td{border-right:1px solid #e4ddd0;border-bottom:1px solid #e4ddd0;padding:10px 12px;vertical-align:top;text-align:left}
+.body thead th,.body tr:first-child th{background:#f7f3ec;font-weight:700}
+.body .scroll{overflow-x:auto;margin:0 0 20px}
+.body .scroll table{min-width:640px;margin:0}
+.body .matrix{overflow-x:auto}
+.body .pill{font-weight:700}
+.body .ok{color:#47603f;font-weight:700}.body .ng{color:#8a8175}
+.body .big{font-size:17px;font-weight:700;line-height:1.7}
+.body .rec td{background:#fbf6ee}
+.body .mark{font-weight:700}
+.body ul.check{list-style:none;padding:0;margin:0 0 20px;background:#fff;border:1px solid #e4ddd0}
+.body ul.check li{padding:12px 16px 12px 44px;border-bottom:1px solid #efe9de;position:relative}
+.body ul.check li:last-child{border-bottom:0}
+.body ul.check li::before{content:"";position:absolute;left:16px;top:18px;width:14px;height:14px;border:2px solid #5c7a56;border-radius:2px}
+.body .note{font-size:13px;color:#6b6358;line-height:1.8}
+.body .verdict,.body .card{background:#f2e6d6;padding:22px 26px;margin:24px 0}
+.body .verdict .label{display:block;font-size:12px;font-weight:700;color:#a85f3f;letter-spacing:.1em;margin-bottom:6px}
+.body .verdict p:last-child,.body .card p:last-child{margin-bottom:0}
+.body .go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:#5c7a56;color:#fff;border:0;border-radius:3px;font-weight:700;font-family:inherit;cursor:pointer}
+.cmp-head{display:flex;flex-direction:column;gap:8px}
+.cmp-head .thumb{height:120px}
+.cmp-head b{font-size:13px;line-height:1.5}
+.cmp .btn{width:100%}
+.pick{display:flex;flex-wrap:wrap;gap:28px;padding:28px 0;border-bottom:1px solid #e4ddd0}
+.pick .thumb{flex:0 0 200px;height:200px;border:1px solid #efe9de}
+.pick .txt{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.pick .txt h3{margin:0;font-size:19px}
+.pick .txt p{margin:0}
+.pick .chk{font-size:13px;color:#6b6358}
+.pick .btn{align-self:flex-start;margin-top:4px}
+
+/* 商品カード */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin:0 0 24px}
+.pcard{background:#fff;border:1px solid #e4ddd0;padding:14px;display:flex;flex-direction:column;gap:6px}
+.pcard .thumb{aspect-ratio:1/1}
+.pcard .cat{font-size:11px;font-weight:700;color:#a85f3f}
+.pcard h3{margin:0;font-size:14px;line-height:1.5}
+.pcard h3 a{color:#3f3a33;text-decoration:none}
+.pcard .price{font-size:20px;font-weight:700;color:#47603f;line-height:1.3}
+.pcard .pnote{font-size:11px;color:#6b6358;line-height:1.6}
+.pcard .why{font-size:13px;line-height:1.7;flex:1}
+.pcard .btn{margin-top:6px}
+.tcard{background:#fff;border:1px solid #e4ddd0;border-top:3px solid #5c7a56;padding:22px 24px;margin:0 0 24px;display:flex;flex-direction:column;gap:8px}
+.tcard .cat{font-size:12px;font-weight:700;color:#a85f3f}
+.tcard h3{margin:0;font-size:19px}
+.tcard .price{font-size:22px;font-weight:700;color:#47603f;line-height:1.3}
+.tcard .pnote{font-size:12px;color:#6b6358}
+.tcard .why{font-size:14px;line-height:1.9}
+.tcard .btn{align-self:flex-start}
+
+/* 商品一覧 */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
+.filters button{min-height:40px;padding:0 16px;background:#fff;border:1px solid #c9bfae;color:#3f3a33;font-family:inherit;font-size:13px;font-weight:700;border-radius:3px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:#5c7a56;border-color:#5c7a56;color:#fff}
+.hit{font-size:13px;color:#6b6358}
+
+/* 関連・フッター */
+.related{display:flex;flex-wrap:wrap;gap:24px;padding-top:48px}
+.related>div{flex:1 1 420px}
+.related h2{font-family:"Zen Old Mincho",serif;font-size:20px;margin:0 0 12px}
+.related a{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #e4ddd0;padding:10px 12px;text-decoration:none;color:#3f3a33;margin-bottom:10px;font-weight:700}
+.related a:hover{border-color:#5c7a56}
+.related .thumb{width:52px;height:52px;flex:none}
+.related .ph{width:52px;height:52px;flex:none;background:#f2e6d6;display:flex;align-items:center;justify-content:center;font-family:"Zen Old Mincho",serif;color:#a85f3f;font-size:11px;text-align:center;line-height:1.3}
+.site-foot{background:#55704e;color:#f3efe6;margin-top:64px}
+.site-foot .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-direction:column;gap:10px;font-size:12px;line-height:1.8}
+.site-foot b{font-family:"Zen Old Mincho",serif;font-size:18px;color:#fff}
+.site-foot nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
+.site-foot a{color:#fff}
+
+@media (max-width:640px){
+ .wrap{padding-left:16px;padding-right:16px}
+ .hero .ttl{font-size:28px}.hero .txt{padding:26px 22px}
+ .page-head h1{font-size:28px}
+ .sec-head h2{font-size:22px}
+ .catnav .wrap{flex-wrap:nowrap;overflow-x:auto}
+ .catnav a{white-space:nowrap}
+ .pick .thumb{flex-basis:100%;height:220px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
