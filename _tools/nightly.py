@@ -127,8 +127,11 @@ def run_claude(article_ok, st):
            + "- ページごとの紹介商品の数:\n" + page_status(pages()))
     allow = ["Read", "Edit", "Write", "Glob", "Grep", "WebSearch", "WebFetch",
              "Bash(python3 _tools/amz.py:*)", "Bash(python3 _tools/imgcheck.py:*)"]
+    deny = ["Bash(git push:*)", "Bash(git commit:*)", "Bash(git reset:*)", "Bash(git checkout:*)", "Bash(git rebase:*)",
+            "Bash(rm:*)", "Bash(curl:*)", "Bash(wget:*)", "Bash(open:*)", "Agent", "WebFetch(domain:amazon.co.jp)",
+            "WebFetch(domain:www.amazon.co.jp)", "WebFetch(domain:px.a8.net)"]
     cmd = [str(CLAUDE), "-p", "--output-format", "json", "--model", "opus", "--append-system-prompt", rules + ctx,
-           "--allowedTools", ",".join(allow), "--permission-mode", "acceptEdits", "--no-session-persistence",
+           "--allowedTools", ",".join(allow), "--disallowedTools", ",".join(deny), "--permission-mode", "acceptEdits", "--no-session-persistence",
            "--add-dir", str(WORK)]
     e = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
     e["PATH"] = f"{PYBIN}:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
