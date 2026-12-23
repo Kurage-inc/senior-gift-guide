@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>お問い合わせ｜親の暮らし見守りガイド</title>
+<meta name="description" content="親の暮らし見守りガイドへのお問い合わせフォームです。">
+<link rel="canonical" href="https://kurage-inc.github.io/senior-gift-guide/contact.html">
+<meta name="google-site-verification" content="TYxn7cLTBYkx8TDolJTxqknTQWETa7dTB6_sNdVpRcA">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0H92XFE1BY"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0H92XFE1BY');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Zen+Old+Mincho:wght@600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>離れて暮らす親の暮らし用品を、比べて選ぶ</span><span>価格・条件は確認日つきで掲載</span></div></div>
+<header class="site-head">
+<div class="wrap head-row">
+<a class="logo" href="index.html"><b>親の暮らし見守りガイド</b><small>帰省で気づいた“気がかり”から選ぶ</small></a>
+<form class="search" action="products.html" method="get" role="search"><label class="sr" for="q">サイト内の商品を探す</label><input id="q" name="q" type="search" placeholder="商品名・カテゴリで探す（例：毛布、防災、拡大鏡）"><button type="submit">検索</button></form>
+<nav class="head-links" aria-label="サイト案内"><a href="index.html#worry">気がかりから探す</a><a href="standard.html">紹介基準</a><a href="products.html">全商品</a></nav>
+</div>
+<nav class="catnav" aria-label="カテゴリ"><div class="wrap"><a href="products.html#cat-mimamori">見守り・安全</a><a href="products.html#cat-kaigo">介護・衛生用品</a><a href="products.html#cat-kurashi">暮らしの道具</a><a href="products.html#cat-gift">食べもの・贈り物</a><a href="products.html#cat-bousai">防災</a><a href="products.html#cat-service">サービス</a></div></nav>
+</header>
+<div class="wrap crumbs"><a href="index.html">トップ</a><span>›</span><span>このサイトについて</span><span>›</span><span>お問い合わせ</span></div>
+<div class="wrap"><div class="page-head"><div class="txt"><span class="kicker">このサイトについて</span><h1>お問い合わせ</h1><p>掲載内容の誤り・ご意見・掲載のご相談は、このフォームからお送りください。お返事はメールでお送りします。</p></div><div class="info"><b>運営</b><br>親の暮らし見守りガイド（個人で運営しています）<br><a href="contact.html">お問い合わせフォーム</a></div></div></div>
+<main class="wrap"><div class="body">
+<section id="box">
+<form id="cf" class="cform" novalidate>
+<label for="kind">お問い合わせの種類</label>
+<select id="kind"><option>掲載内容の誤り</option><option>商品・サービスについて</option><option>掲載・提携のご相談</option><option>ご意見・ご要望</option><option>その他</option></select>
+<label for="name">お名前 <small>任意</small></label>
+<input id="name" maxlength="60" autocomplete="name">
+<label for="email">メールアドレス <small>お返事の送り先</small></label>
+<input id="email" type="email" inputmode="email" maxlength="200" autocomplete="email" required placeholder="you@example.com">
+<label for="msg">内容</label>
+<textarea id="msg" maxlength="3000" rows="8" required placeholder="誤りのご指摘の場合は、ページ名と該当の箇所を書いていただけると助かります"></textarea>
+<div class="cnt" id="cnt">0／3000</div>
+<div class="hp" aria-hidden="true"><label>空のままにしてください<input id="website" tabindex="-1" autocomplete="off"></label></div>
+<label class="agree"><input type="checkbox" id="agree"> <a href="privacy.html" target="_blank">プライバシーポリシー</a>に同意して送信します</label>
+<p class="cerr" id="cerr" role="alert"></p>
+<button class="btn" id="send" type="submit">送信する</button>
+</form>
+<p class="note">商品の在庫・配送・返品については、各販売店・サービスの窓口へお問い合わせください。内容によってはお返事できない場合や、お時間をいただく場合があります。</p>
+</section>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);},t0=Date.now();
+$("msg").oninput=function(){$("cnt").textContent=$("msg").value.length+"／3000";};
+$("cf").onsubmit=function(ev){ev.preventDefault();
+var email=$("email").value.trim(),msg=$("msg").value.trim(),err=$("cerr");
+var bad=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?"メールアドレスを確かめてください":msg.length<5?"内容を書いてください":!$("agree").checked?"プライバシーポリシーへの同意が必要です":"";
+if(bad){err.textContent=bad;return;}
+err.textContent="";var b=$("send");b.disabled=true;b.textContent="送信しています…";
+fetch("https://kabuclub.net/api/contact-sgg",{method:"POST",headers:{"content-type":"application/json"},
+body:JSON.stringify({kind:$("kind").value,name:$("name").value.trim(),email:email,msg:msg,website:$("website").value,ms:Date.now()-t0,page:document.referrer.slice(0,200)})})
+.then(function(r){return r.json().catch(function(){return{};}).then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||"送信できませんでした");});})
+.then(function(){var d=document.createElement("div");d.className="cdone";d.innerHTML="<b>送信しました</b><p>お問い合わせありがとうございます。内容を確認のうえ、ご入力のメールアドレスあてにお返事します。</p><p><a href=\"index.html\">トップへ戻る</a></p>";$("box").replaceChildren(d);window.scrollTo(0,0);})
+.catch(function(e){err.textContent=e.message+"。時間をおいてもう一度お試しください";b.disabled=false;b.textContent="送信する";});
+};})();
+</script>
+
+</div>
+<div class="related"><div><h2>ほかの気がかり</h2><a href="samui.html"><div class="thumb"><img src="https://m.media-amazon.com/images/P/B0FHVYQR8H.09.LZZZZZZZ.jpg" alt="山善 電気敷毛布 130×80cm YMS-18" loading="lazy"></div><span>「実家が寒い」</span></a><a href="tsumazuki.html"><div class="thumb"><img src="https://m.media-amazon.com/images/P/B08L9LWWTX.09.LZZZZZZZ.jpg" alt="オーム電機 LEDセンサーライト LS-B60JF-4" loading="lazy"></div><span>「夜の廊下や玄関の段差が気になる」</span></a><a href="loupe.html"><div class="thumb"><img src="https://m.media-amazon.com/images/P/B07QL4685N.09.LZZZZZZZ.jpg" alt="ケンコー スタンドルーペ LEDライト付 KTL-403" loading="lazy"></div><span>「小さい字が読みにくそう」</span></a><a href="bousai.html"><div class="thumb"><img src="https://m.media-amazon.com/images/P/B0F59PMG26.09.LZZZZZZZ.jpg" alt="アイリスオーヤマ 防災リュック 2人用44点 BS244" loading="lazy"></div><span>「地震の備えがない」</span></a></div><div><h2>読みもの</h2><a href="checklist.html"><div class="thumb"><img src="https://m.media-amazon.com/images/P/B0079T453S.09.LZZZZZZZ.jpg" alt="リフレ トイレに流せるやわらかおしりふき 90枚入" loading="lazy"></div><span>年末年始の消耗品チェックリスト</span></a><a href="newyear.html"><div class="thumb"><img src="https://m.media-amazon.com/images/P/B07X8FVFJB.09.LZZZZZZZ.jpg" alt="パティスリー銀座千疋屋 銀座フルーツ羊羹" loading="lazy"></div><span>年末年始の帰省で確認すること</span></a><a href="gift.html"><div class="thumb"><img src="https://m.media-amazon.com/images/P/B0183A0SDW.09.LZZZZZZZ.jpg" alt="パティスリー銀座千疋屋 銀座ゼリーB 6種9個入" loading="lazy"></div><span>親への贈り物：失敗しにくい選び方</span></a><a href="standard.html"><div class="ph">紹介<br>基準</div><span>このサイトの紹介基準と、家族で決める1枚</span></a></div></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<b>親の暮らし見守りガイド</b>
+<nav aria-label="気がかり"><a href="samui.html">実家が寒い</a><a href="tsumazuki.html">夜の廊下や玄関の段差が気になる</a><a href="loupe.html">小さい字が読みにくそう</a><a href="bousai.html">地震の備えがない</a><a href="watch.html">電話に出ない日がある</a><a href="shokuji.html">ちゃんと食べているか心配</a><a href="denwa.html">詐欺の電話が心配</a><a href="kikoe.html">テレビの音が大きくなった</a><a href="kusuri.html">薬を飲み忘れていないか心配</a><a href="katazuke.html">実家の物が多すぎる</a><a href="care.html">介護が始まった</a><a href="products.html">全商品</a><a href="standard.html">紹介基準</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a></nav>
+<span>当サイトには広告・アフィリエイトリンク（PR）が含まれます。リンク先で購入されると運営者に報酬が支払われることがあります。価格・在庫・条件はリンク先でご確認ください。</span>
+<span>Amazonのアソシエイトとして、親の暮らし見守りガイドは適格販売により収入を得ています。</span>
+<span>運営方針：効能効果をうたわず、選び方と確認手順を中心に掲載します。情報は掲載時点のもので、変更される場合があります。</span>
+</div></footer>
+</body>
+</html>

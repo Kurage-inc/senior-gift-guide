@@ -1,0 +1,35 @@
+<!--meta {"title": "お問い合わせ", "h1": "お問い合わせ", "lead": "掲載内容の誤り・ご意見・掲載のご相談は、このフォームからお送りください。お返事はメールでお送りします。", "description": "親の暮らし見守りガイドへのお問い合わせフォームです。", "kind": "info", "thumb": null} -->
+<section id="box">
+<form id="cf" class="cform" novalidate>
+<label for="kind">お問い合わせの種類</label>
+<select id="kind"><option>掲載内容の誤り</option><option>商品・サービスについて</option><option>掲載・提携のご相談</option><option>ご意見・ご要望</option><option>その他</option></select>
+<label for="name">お名前 <small>任意</small></label>
+<input id="name" maxlength="60" autocomplete="name">
+<label for="email">メールアドレス <small>お返事の送り先</small></label>
+<input id="email" type="email" inputmode="email" maxlength="200" autocomplete="email" required placeholder="you@example.com">
+<label for="msg">内容</label>
+<textarea id="msg" maxlength="3000" rows="8" required placeholder="誤りのご指摘の場合は、ページ名と該当の箇所を書いていただけると助かります"></textarea>
+<div class="cnt" id="cnt">0／3000</div>
+<div class="hp" aria-hidden="true"><label>空のままにしてください<input id="website" tabindex="-1" autocomplete="off"></label></div>
+<label class="agree"><input type="checkbox" id="agree"> <a href="privacy.html" target="_blank">プライバシーポリシー</a>に同意して送信します</label>
+<p class="cerr" id="cerr" role="alert"></p>
+<button class="btn" id="send" type="submit">送信する</button>
+</form>
+<p class="note">商品の在庫・配送・返品については、各販売店・サービスの窓口へお問い合わせください。内容によってはお返事できない場合や、お時間をいただく場合があります。</p>
+</section>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);},t0=Date.now();
+$("msg").oninput=function(){$("cnt").textContent=$("msg").value.length+"／3000";};
+$("cf").onsubmit=function(ev){ev.preventDefault();
+var email=$("email").value.trim(),msg=$("msg").value.trim(),err=$("cerr");
+var bad=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?"メールアドレスを確かめてください":msg.length<5?"内容を書いてください":!$("agree").checked?"プライバシーポリシーへの同意が必要です":"";
+if(bad){err.textContent=bad;return;}
+err.textContent="";var b=$("send");b.disabled=true;b.textContent="送信しています…";
+fetch("https://kabuclub.net/api/contact-sgg",{method:"POST",headers:{"content-type":"application/json"},
+body:JSON.stringify({kind:$("kind").value,name:$("name").value.trim(),email:email,msg:msg,website:$("website").value,ms:Date.now()-t0,page:document.referrer.slice(0,200)})})
+.then(function(r){return r.json().catch(function(){return{};}).then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||"送信できませんでした");});})
+.then(function(){var d=document.createElement("div");d.className="cdone";d.innerHTML="<b>送信しました</b><p>お問い合わせありがとうございます。内容を確認のうえ、ご入力のメールアドレスあてにお返事します。</p><p><a href=\"index.html\">トップへ戻る</a></p>";$("box").replaceChildren(d);window.scrollTo(0,0);})
+.catch(function(e){err.textContent=e.message+"。時間をおいてもう一度お試しください";b.disabled=false;b.textContent="送信する";});
+};})();
+</script>

@@ -171,7 +171,7 @@ def layout(name, title, desc, main, canonical=None):
 {main}
 <footer class="site-foot"><div class="wrap">
 <b>{SITE}</b>
-<nav aria-label="気がかり">{foot}<a href="products.html">全商品</a><a href="standard.html">紹介基準</a><a href="privacy.html">プライバシーポリシー</a></nav>
+<nav aria-label="気がかり">{foot}<a href="products.html">全商品</a><a href="standard.html">紹介基準</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a></nav>
 <span>当サイトには広告・アフィリエイトリンク（PR）が含まれます。リンク先で購入されると運営者に報酬が支払われることがあります。価格・在庫・条件はリンク先でご確認ください。</span>
 <span>Amazonのアソシエイトとして、{SITE}は適格販売により収入を得ています。</span>
 <span>運営方針：効能効果をうたわず、選び方と確認手順を中心に掲載します。情報は掲載時点のもので、変更される場合があります。</span>
@@ -189,10 +189,12 @@ def thumb_of(page):
 
 
 def content_page(page, pages):
-    kind = "気がかりから探す" if page["kind"] == "worry" else "読みもの"
+    kind = {"worry": "気がかりから探す", "info": "このサイトについて"}.get(page["kind"], "読みもの")
     n = len(set(re.findall(r'"id":"([^"]+)"', page["body"])) | {i for m in re.findall(r"<!--products:([^>]*?)-->", page["body"]) for i in m.split(",")})
     info = (f'<b>このページについて</b><br>{"紹介している商品：" + str(n) + "点<br>" if n else ""}'
             '価格は確認日つきで掲載し、それ以外はリンク先で確認する形です<br>広告リンクを含みます（詳しくはページ下部）')
+    if page["kind"] == "info":
+        info = '<b>運営</b><br>親の暮らし見守りガイド（個人で運営しています）<br><a href="contact.html">お問い合わせフォーム</a>' 
     others = [w for w in WORRIES if w["page"] != page["name"]]
     rel_w = "".join(f'<a href="{w["page"]}.html">{img(PROD[w["pics"][0]]) if w["pics"] else "<div class=ph>" + w.get("ph", "") + "</div>"}<span>{e(w["q"])}</span></a>' for w in others[:4])
     rel_r = "".join(f'<a href="{r}.html">{thumb_of(pages[r])}<span>{e(pages[r]["h1"])}</span></a>' for r in READS if r != page["name"])
