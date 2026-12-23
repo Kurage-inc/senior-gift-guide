@@ -206,6 +206,22 @@ def content_page(page, pages):
     return layout(page["name"], f'{page["title"]}｜{SITE}', page["description"], main)
 
 
+def yt_section():
+    """トップ下部：姉妹チャンネル（YouTube）のサムネ付きリンク。動画は _data/youtube.json（公開済みのものだけ載せる）"""
+    f = ROOT / "_data" / "youtube.json"
+    if not f.exists():
+        return ""
+    y = json.loads(f.read_text())
+    cards = "".join(
+        f'<a class="ytcard" href="https://www.youtube.com/watch?v={e(v["id"])}" target="_blank" rel="noopener">'
+        f'<span class="ytthumb"><img src="https://i.ytimg.com/vi/{e(v["id"])}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="ytplay" aria-hidden="true"></span>'
+        f'<span class="ytmin">{v["min"]}分</span></span><span class="yttitle">{e(v["title"])}</span></a>'
+        for v in y["videos"])
+    return (f'<section class="wrap section yt" id="youtube"><div class="sec-head"><h2>YouTube「{e(y["name"])}」</h2><span>姉妹チャンネル</span></div>'
+            f'<p class="yt-lead">{e(y["lead"])}</p><div class="ytgrid">{cards}</div>'
+            f'<a class="btn yt-btn" href="{e(y["url"])}" target="_blank" rel="noopener">チャンネルを見る（YouTube）</a></section>')
+
+
 def index_page(pages):
     hero_ids = ["B0FHVYQR8H", "B0CPY9WBDV", "B0D8HJTJPP", "B0FPWVQ4LB"]
     hero = "".join(img(PROD[i]) for i in hero_ids)
@@ -245,6 +261,7 @@ def index_page(pages):
 <section class="wrap section"><div class="sec-head"><h2>カテゴリから探す</h2><span>全{len(PROD)}点</span></div><div class="cats">{cats}</div></section>
 <section class="wrap section"><div class="two"><div class="main reads"><div class="sec-head"><h2>読みもの</h2></div>{reads}</div>
 <aside class="criteria"><h2>このサイトが載せる基準</h2><p>次の5つを公式情報で確かめられた商品だけを載せています。</p><ol><li>向く家庭・向かない家庭</li><li>送料や月額を含めた総額</li><li>やめ方（返品・解約）</li><li>確認日と公式の出典</li><li>広告であることの表示</li></ol><a href="standard.html">紹介基準と、家族で決める1枚 →</a></aside></div></section>
+{yt_section()}
 </main>"""
     return layout("index", f"{SITE}｜帰省で気づいた気がかりから選ぶ、親の暮らし用品", "離れて暮らす親の家で気づいた「寒い」「段差」「字が読みにくい」などの気がかりから、暮らしの道具・見守り・介護用品・防災用品を比べて選べるガイドです。", main, canonical="")
 

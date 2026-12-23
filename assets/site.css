@@ -189,6 +189,18 @@ img{max-width:100%}
 .site-foot nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
 .site-foot a{color:#fff}
 
+.yt-lead{margin:0 0 16px;line-height:1.9}
+.ytgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 20px}
+.ytcard{display:flex;flex-direction:column;gap:8px;color:inherit;text-decoration:none}
+.ytcard:hover .yttitle{text-decoration:underline}
+.ytthumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#222}
+.ytthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ytplay{position:absolute;left:6px;bottom:6px;width:34px;height:24px;background:rgba(204,0,0,.92);border-radius:6px}
+.ytplay::after{content:"";position:absolute;left:13px;top:6px;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff}
+.ytmin{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.75);color:#fff;font-size:12px;padding:1px 6px;border-radius:3px}
+.yttitle{font-size:14px;line-height:1.6;font-weight:700}
+.yt-btn{align-self:flex-start}
+@media (max-width:900px){.ytgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){
  .tgrid{grid-template-columns:1fr;gap:16px}
  .wrap{padding-left:16px;padding-right:16px}
