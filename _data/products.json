@@ -25,6 +25,28 @@
    "サービス"
   ]
  ],
+ "service_subs": [
+  [
+   "mimamori",
+   "見守り"
+  ],
+  [
+   "shokuji",
+   "食事の宅配"
+  ],
+  [
+   "tetsudai",
+   "介護・家事の手伝い"
+  ],
+  [
+   "ie",
+   "片付け・家まわり"
+  ],
+  [
+   "kiroku",
+   "思い出を残す"
+  ]
+ ],
  "products": [
   {
    "id": "B0FHVYQR8H",
@@ -367,7 +389,8 @@
     "denwa"
    ],
    "detail": "なぜこの1件か：室内カメラと開閉センサー2個で、様子と生活リズムの両方を確認できるためです。カメラだけ、センサーだけのサービスと比べると、確認できる情報が多い分、月額は高めです。<br><br>向く家庭：離れて暮らし、親の同意が得られていて、カメラでの確認も受け入れられる家庭。<br><br>向かない場合：カメラに抵抗がある、月額を抑えたい、通信環境を用意できない場合。Wi-Fiがない場合はオプション（月額2,200円、初月無料）が別途必要です。<br><br>総額の目安：初月1,650円、2か月目以降月額3,278円（2026年12月19日確認、公式サイト表示）。電話相談サポート込み。<br><br>やめ方：原則として契約期間の縛りはなく、マイページから解約できます。ただし初期設定代行を申し込むと、利用開始月を含む12か月以内の解約で違約金11,000円がかかります。機器はレンタルのため解約後は返却が必要です。最新の条件はリンク先でご確認ください。",
-   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIUFQ+7QQQA+59J2+62ENL\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www26.a8.net/svt/bgt?aid=261219734013&wid=005&eno=01&mid=s00000024563001019000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www12.a8.net/0.gif?a8mat=4BIUFQ+7QQQA+59J2+62ENL\" alt=\"\">"
+   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIUFQ+7QQQA+59J2+62ENL\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www26.a8.net/svt/bgt?aid=261219734013&wid=005&eno=01&mid=s00000024563001019000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www12.a8.net/0.gif?a8mat=4BIUFQ+7QQQA+59J2+62ENL\" alt=\"\">",
+   "sub": "mimamori"
   },
   {
    "id": "a8-ichiro",
@@ -384,7 +407,8 @@
     "kaigo"
    ],
    "detail": "なぜこの1件か：介護保険の範囲では届かない時間帯や付き添いを、要介護認定の前でも1回2時間から頼めるためです。介護保険のサービスと併用できます。<br><br>向く家庭：保険の枠では足りない時間がある、夜間や長時間の見守り・付き添いが必要、対応エリア内（東京・神奈川・埼玉・千葉・愛知・大阪・兵庫・京都の対象市区町村）に親が住んでいる家庭。<br><br>向かない場合：全額自費のため費用を抑えたい場合、対応エリア外の場合。まずは介護保険で組める分をケアマネジャーと決めるのが先です。<br><br>総額の目安：日中1時間3,740円（税込）から、交通費別（2026年12月19日確認、公開情報）。夜間は割増があります。最新の料金と対応エリアはリンク先でご確認ください。<br><br>やめ方：入会金・登録料はなく、必要なときだけ使う形が基本です。定期利用の場合は解約の伝え方を申込前に確認してください。",
-   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIUFP+GIS576+54PG+5ZMCH\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www21.a8.net/svt/bgt?aid=261219733999&wid=005&eno=01&mid=s00000023938001006000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=4BIUFP+GIS576+54PG+5ZMCH\" alt=\"\">"
+   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIUFP+GIS576+54PG+5ZMCH\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www21.a8.net/svt/bgt?aid=261219733999&wid=005&eno=01&mid=s00000023938001006000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=4BIUFP+GIS576+54PG+5ZMCH\" alt=\"\">",
+   "sub": "tetsudai"
   },
   {
    "id": "B0CYSTBV3D",
@@ -507,7 +531,8 @@
    "reason": "高齢者向けの冷凍おかず。噛む・飲み込む力に合わせて、ソフト・ムース・ピューレも選べる。",
    "worries": [
     "shokuji"
-   ]
+   ],
+   "sub": "shokuji"
   },
   {
    "id": "a8-delipicks",
@@ -524,7 +549,8 @@
    "worries": [
     "shokuji"
    ],
-   "banner_note": "バナーの「CHEFBOX」は、DELIPICKS の以前の名前です（2024年1月に名称変更）。"
+   "banner_note": "バナーの「CHEFBOX」は、DELIPICKS の以前の名前です（2024年1月に名称変更）。",
+   "sub": "shokuji"
   },
   {
    "id": "a8-greenspoon",
@@ -540,7 +566,8 @@
    "reason": "野菜の多い冷凍スープや惣菜。いつもの食事に1品足す使い方に向く。",
    "worries": [
     "shokuji"
-   ]
+   ],
+   "sub": "shokuji"
   },
   {
    "id": "a8-tsuklio",
@@ -556,7 +583,8 @@
    "reason": "手作りのおかずが冷蔵で届く。2人前のプランがあり、両親2人暮らしに合わせやすい。",
    "worries": [
     "shokuji"
-   ]
+   ],
+   "sub": "shokuji"
   },
   {
    "id": "B09SYPZ373",
@@ -678,7 +706,8 @@
    "reason": "住所と量を一度入力すると、対応できる提携業者が見積もりに来る。見積もり後に申し込むかは自由。全国対応。",
    "worries": [
     "katazuke"
-   ]
+   ],
+   "sub": "ie"
   },
   {
    "id": "B07NWKF35K",
@@ -768,7 +797,8 @@
     "gift"
    ],
    "detail": "なぜこの1件か：物を増やさずに贈れて、帰省のときに親と一緒に作れるためです。写真や動画を選び、思い出のタイトルとエピソードを入れると、AIが文章を要約して電子ブック「家族ブック」にまとめます。ボイスメッセージ、家族年表、家系図もあります。提供はカナイゴト株式会社です。<br><br>向く家庭：還暦・退職・敬老の日などの節目に、親の昔話を家族で残したい。離れて暮らす家族も招待して一緒に作りたい（招待は人数無制限）。<br><br>向かない場合：紙のアルバムや本として手元に置きたい場合（電子ブックです）。親がスマホを使わない場合は、子ども側のスマホで作って見せる形になります。<br><br>総額の目安：無料プランでもAI要約・家族ブックを含むすべての機能が使え、保存容量は1GBです。容量を増やす有料プランは、App Storeのアプリ内課金です（2026年12月23日に公式サイトで確認）。<br><br>やめ方：有料プランは、iPhoneの「設定」→自分の名前→「サブスクリプション」から解約できます。解約後もアカウントとデータは残ります。アカウントを削除すると、登録したデータはすべて消えます。写真や声のデータは日本国内のクラウドに保存されると説明されています。",
-   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIXKN+CMVA1E+5TKQ+61JSH\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www20.a8.net/svt/bgt?aid=261223799764&wid=005&eno=01&mid=s00000027161001015000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www16.a8.net/0.gif?a8mat=4BIXKN+CMVA1E+5TKQ+61JSH\" alt=\"\">"
+   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIXKN+CMVA1E+5TKQ+61JSH\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www20.a8.net/svt/bgt?aid=261223799764&wid=005&eno=01&mid=s00000027161001015000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www16.a8.net/0.gif?a8mat=4BIXKN+CMVA1E+5TKQ+61JSH\" alt=\"\">",
+   "sub": "kiroku"
   },
   {
    "id": "a8-yanoman-ikiiki",
@@ -802,7 +832,8 @@
     "niwa"
    ],
    "detail": "なぜこの1件か：実家が遠く、草刈りのために何度も帰れない家族が、親の家の近くの業者を探せるためです。運営はシェアリングテクノロジー株式会社（名古屋市・東証上場）で、作業は提携している地元の業者が行います。<br><br>向く家庭：庭や空き地の草が伸びて、親が自分で刈るのは危ない／近所の目が気になる家庭。<br><br>向かない場合：狭い庭で家族が帰省のときに刈れる量なら、まず自分たちで。シルバー人材センターに頼める地域もあります。<br><br>総額の目安：作業費は1㎡あたり163円〜（税込・参考価格）。刈った草の処分費と出張費は表示がないので、見積もりに含まれるかを必ず確かめてください。処分を頼む場合は、どこでどう処分するかも聞いておくと安心です。現地の見積もりは原則無料ですが、地域や現場によっては事前に確認のうえ費用がかかる場合があります（2026年12月23日に公式サイトで確認）。<br><br>やめ方：契約までは、見積もりのあとでも取り消せます。",
-   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIXKN+G5OLW2+39GM+3H7135\" rel=\"nofollow\">\n<img border=\"0\" width=\"336\" height=\"280\" alt=\"\" src=\"https://www29.a8.net/svt/bgt?aid=261223799977&wid=005&eno=01&mid=s00000015223021028000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www13.a8.net/0.gif?a8mat=4BIXKN+G5OLW2+39GM+3H7135\" alt=\"\">"
+   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIXKN+G5OLW2+39GM+3H7135\" rel=\"nofollow\">\n<img border=\"0\" width=\"336\" height=\"280\" alt=\"\" src=\"https://www29.a8.net/svt/bgt?aid=261223799977&wid=005&eno=01&mid=s00000015223021028000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www13.a8.net/0.gif?a8mat=4BIXKN+G5OLW2+39GM+3H7135\" alt=\"\">",
+   "sub": "ie"
   }
  ]
 }

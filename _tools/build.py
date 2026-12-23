@@ -99,8 +99,14 @@ def products_block(ids):
     withimg = [p for p in ps if p.get("img")]
     if withimg:
         out += '<div class="grid">' + "".join(card(p) for p in withimg) + "</div>"
-    out += "".join(tcard(p) for p in ps if not p.get("img"))
+    out += tgrid(tcard(p) for p in ps if not p.get("img"))
     return out
+
+
+def tgrid(cards):
+    """案件（バナー付きカード）は横2列に並べる（スマホは1列）"""
+    html = "".join(cards)
+    return f'<div class="tgrid">{html}</div>' if html else ""
 
 
 def compare_block(spec):
@@ -248,7 +254,17 @@ def products_page():
     for k, v in CATS.items():
         ps = [p for p in DATA["products"] if p["cat"] == k]
         g = "".join(card(p) for p in ps if p.get("img"))
-        t = "".join(tcard(p, detailed=False) for p in ps if not p.get("img"))
+        nimg = [p for p in ps if not p.get("img")]
+        if k == "service":   # サービスはジャンルごとに見出しを分ける
+            t = ""
+            for sk, sv in DATA.get("service_subs", []):
+                sp = [p for p in nimg if p.get("sub") == sk]
+                if sp:
+                    t += f'<h3 class="sub-head" data-cat="{k}">{sv}<small>{len(sp)}件</small></h3>' + tgrid(tcard(p, detailed=False) for p in sp)
+            rest = [p for p in nimg if p.get("sub") not in dict(DATA.get("service_subs", []))]
+            t += tgrid(tcard(p, detailed=False) for p in rest)
+        else:
+            t = tgrid(tcard(p, detailed=False) for p in nimg)
         secs += f'<section class="cat-sec section" id="cat-{k}" data-cat="{k}" style="padding-top:40px"><div class="sec-head"><h2>{v}</h2><span>{len(ps)}点</span></div>{"<div class=grid>" + g + "</div>" if g else ""}{t}</section>'
     btns = '<button type="button" data-f="all" aria-pressed="true">すべて</button>' + "".join(f'<button type="button" data-f="{k}" aria-pressed="false">{v}</button>' for k, v in CATS.items())
     main = f"""<div class="wrap crumbs"><a href="index.html">トップ</a><span>›</span><span>全商品</span></div>
@@ -260,6 +276,7 @@ def products_page():
 var items=[].slice.call(document.querySelectorAll('.pcard,.tcard')),secs=[].slice.call(document.querySelectorAll('.cat-sec')),hit=document.getElementById('hit');
 function apply(cat,q){{var n=0;items.forEach(function(c){{var ok=(cat==='all'||c.dataset.cat===cat)&&(!q||c.dataset.text.indexOf(q)>=0);c.style.display=ok?'':'none';if(ok)n++;}});
 secs.forEach(function(s){{var v=[].some.call(s.querySelectorAll('.pcard,.tcard'),function(c){{return c.style.display!=='none';}});s.style.display=v?'':'none';}});
+[].forEach.call(document.querySelectorAll('.sub-head'),function(h){{var g=h.nextElementSibling;var v=g&&[].some.call(g.querySelectorAll('.tcard'),function(c){{return c.style.display!=='none';}});h.style.display=v?'':'none';g&&(g.style.display=v?'':'none');}});
 hit.textContent=q?('「'+q+'」に合う商品：'+n+'点'):'';}}
 var q=new URLSearchParams(location.search).get('q')||'';if(q){{document.getElementById('q').value=q;}}
 document.querySelectorAll('[data-f]').forEach(function(b){{b.addEventListener('click',function(){{document.querySelectorAll('[data-f]').forEach(function(x){{x.setAttribute('aria-pressed',x===b?'true':'false');}});apply(b.dataset.f,q);}});}});
