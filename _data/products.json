@@ -873,6 +873,72 @@
     "unten"
    ],
    "rakuten": "https://hb.afl.rakuten.co.jp/hgc/5b1cf41b.7dec8a8a.5b1cf41c.b7ddf811/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25B3%25E3%2583%25A0%25E3%2583%2586%25E3%2583%2583%25E3%2582%25AF%2520ZDR018%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25B3%25E3%2583%25A0%25E3%2583%2586%25E3%2583%2583%25E3%2582%25AF%2520ZDR018%2F"
+  },
+  {
+   "id": "a8-miraispeaker",
+   "name": "ミライスピーカー（テレビの言葉を聞き取りやすくするスピーカー）",
+   "cat": "kurashi",
+   "store": "a8",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKN+G0BPG2+4H86+5ZU2A",
+   "pixel": "https://www15.a8.net/0.gif?a8mat=4BIXKN+G0BPG2+4H86+5ZU2A",
+   "img": null,
+   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIXKN+G0BPG2+4H86+63OY9\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www24.a8.net/svt/bgt?aid=261223799968&wid=005&eno=01&mid=s00000020895001025000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www13.a8.net/0.gif?a8mat=4BIXKN+G0BPG2+4H86+63OY9\" alt=\"\">",
+   "price": "ミニ 19,800円（税込）〜",
+   "price_note": "2026年12月26日に公式サイトで確認。機種により価格が異なる",
+   "reason": "テレビの横に置き、イヤホン端子につなぐテレビ用スピーカー。テレビの音量を上げずに言葉を聞き取りやすくする、とメーカーが案内している。公式オンラインストアで買うと60日間の返金保証がある（対象機種と条件あり）。",
+   "worries": [
+    "kikoe"
+   ]
+  },
+  {
+   "id": "a8-happyprice",
+   "name": "ハッピープライス（着物・帯などの出張買取）",
+   "cat": "service",
+   "sub": "ie",
+   "store": "a8",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIWSG+3E1YVM+5ZKA+5YJRM",
+   "pixel": "https://www12.a8.net/0.gif?a8mat=4BIWSG+3E1YVM+5ZKA+5YJRM",
+   "img": null,
+   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIWSG+3E1YVM+5ZKA+5YZ75\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www23.a8.net/svt/bgt?aid=261222784205&wid=005&eno=01&mid=s00000027937001003000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www11.a8.net/0.gif?a8mat=4BIWSG+3E1YVM+5ZKA+5YZ75\" alt=\"\">",
+   "price": "出張料・査定料・キャンセル料は無料",
+   "price_note": "2026年12月26日に公式サイトで確認。宅配買取で査定額が3,000円未満のときは着払いで返送",
+   "reason": "着物・帯のほか、ブランド品・貴金属・切手など幅広く査定する。出張買取は全国対応、宅配買取もある。運営は株式会社ステイゴールド。",
+   "worries": [
+    "katazuke"
+   ]
+  },
+  {
+   "id": "a8-baku",
+   "name": "獏（絵画・掛軸・骨董品の買取専門店）",
+   "cat": "service",
+   "sub": "ie",
+   "store": "a8",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIWSG+APWR6+54LA+5YRHE",
+   "pixel": "https://www13.a8.net/0.gif?a8mat=4BIWSG+APWR6+54LA+5YRHE",
+   "img": null,
+   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIWSG+APWR6+54LA+5ZU29\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www28.a8.net/svt/bgt?aid=261222784018&wid=005&eno=01&mid=s00000023923001007000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=4BIWSG+APWR6+54LA+5ZU29\" alt=\"\">",
+   "price": "出張料・査定料は無料",
+   "price_note": "2026年12月26日に公式サイトで確認。出張できる地域は問い合わせで確認",
+   "reason": "絵画・掛軸・陶磁器・骨董品・茶道具を専門に査定する。東京・大阪・名古屋に店舗があり、出張・店舗・宅配で買い取る。LINEで写真を送って相談することもできる。",
+   "worries": [
+    "katazuke"
+   ]
+  },
+  {
+   "id": "a8-coyash",
+   "name": "COYASH（人形・骨董品などの出張買取）",
+   "cat": "service",
+   "sub": "ie",
+   "store": "a8",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIWSG+3I8042+5BZE+5YRHE",
+   "pixel": "https://www12.a8.net/0.gif?a8mat=4BIWSG+3I8042+5BZE+5YRHE",
+   "img": null,
+   "price": "出張料・査定料・キャンセル料は無料",
+   "price_note": "2026年12月26日に公式サイトで確認。出張は東京・神奈川を中心に、対応エリアは公式サイトで確認",
+   "reason": "日本人形・雛人形・博多人形・こけし・西洋人形などを1点から査定する。カメラ・時計・骨董品なども扱う。運営は株式会社トリアイナ。",
+   "worries": [
+    "katazuke"
+   ]
   }
  ]
 }
