@@ -939,6 +939,22 @@
    "worries": [
     "katazuke"
    ]
+  },
+  {
+   "id": "a8-asahi-medicalwalk",
+   "name": "アサヒメディカルウォーク（アサヒシューズのウォーキングシューズ）",
+   "cat": "kaigo",
+   "store": "a8",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIZX4+ASS5W2+37TG+5YRHE",
+   "pixel": "https://www10.a8.net/0.gif?a8mat=4BIZX4+ASS5W2+37TG+5YRHE",
+   "img": null,
+   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIZX4+ASS5W2+37TG+63H8H\" rel=\"nofollow\">\n<img border=\"0\" width=\"336\" height=\"280\" alt=\"\" src=\"https://www24.a8.net/svt/bgt?aid=261226840653&wid=005&eno=01&mid=s00000015010001024000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www14.a8.net/0.gif?a8mat=4BIZX4+ASS5W2+37TG+63H8H\" alt=\"\">",
+   "price": "14,300円〜19,250円（税込）など",
+   "price_note": "2026年12月26日にアサヒシューズ公式WEBストアで確認した4機種の価格。機種により異なる",
+   "reason": "福岡・久留米の靴メーカー、アサヒシューズのウォーキングシューズ。足囲（E〜5E）とサイズを選べ、ファスナー付きなど脱ぎ履きしやすい型もある。公式WEBストアではサイズ交換の際、交換品の送料を1回だけ店が負担する。",
+   "worries": [
+    "tsumazuki"
+   ]
   }
  ]
 }
