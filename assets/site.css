@@ -223,3 +223,31 @@ img{max-width:100%}
 .cform .btn{align-self:flex-start;border:0;cursor:pointer;margin-top:8px}
 .cerr{color:#b3261e;font-size:14px;margin:4px 0 0;min-height:1em}
 .cdone{background:#fff;border:1px solid #e4ddd0;border-top:3px solid #5c7a56;padding:22px 24px}
+/* テレビの音 確認表（_parts/checklist_tv.html） */
+.body .tvc-jump{background:#fff;border-left:4px solid #5c7a56;padding:12px 16px;margin:0 0 24px}
+.tvc{background:#fff;border:2px solid #5c7a56;margin:36px 0;padding:0 0 22px;scroll-margin-top:16px}
+.tvc-head{background:#5c7a56;color:#fff;padding:18px 22px}
+.tvc-head .label{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;opacity:.9}
+.body .tvc-head h2{color:#fff;border:0;margin:4px 0 8px;padding:0}
+.tvc-head p{margin:0;font-size:14px}
+.tvc-form{padding:6px 22px 0}
+.tvc fieldset{border:0;border-bottom:1px solid #efe9de;margin:0;padding:16px 0}
+.tvc legend{font-weight:700;padding:0;margin-bottom:8px;display:flex;gap:10px;align-items:baseline}
+.tvc legend b{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#f2e6d6;color:#a85f3f;font-size:13px}
+.tvc label{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;margin:6px 0;border:1px solid #e4ddd0;border-radius:3px;cursor:pointer;background:#fcfaf6}
+.tvc label:has(input:checked){border-color:#5c7a56;background:#eef3ec}
+.tvc input[type=radio],.tvc input[type=checkbox]{width:20px;height:20px;accent-color:#5c7a56;flex:none}
+.tvc input[type=text]{width:100%;min-height:44px;padding:0 12px;border:1px solid #d6cdbd;border-radius:3px;font-size:16px;box-sizing:border-box}
+.tvc-hint{font-size:13px;color:#6b645a;margin:0 0 6px}
+.tvc-out{margin:18px 22px 0;background:#f2e6d6;padding:18px 20px}
+.body .tvc-out h3{margin:0 0 6px;font-size:16px}
+.tvc-out ul{margin:0 0 16px;padding-left:1.2em}
+.tvc-out li{margin:4px 0}
+.tvc-note{font-size:12px;color:#6b645a}
+.tvc-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tvc-btns .btn{border:0;cursor:pointer;font-family:inherit}
+.tvc-btns .tvc-sub{background:#8a7f6e}
+.tvc-reset{background:none;border:0;color:#6b645a;text-decoration:underline;cursor:pointer;font-size:13px;min-height:44px;font-family:inherit}
+.tvc-msg{font-size:13px;color:#5c7a56;min-height:1.2em;margin:8px 0 0}
+@media (max-width:640px){.tvc-form{padding:6px 14px 0}.tvc-out{margin:16px 14px 0;padding:16px}.tvc-head{padding:16px 14px}.tvc-btns .btn{flex:1 1 100%}}
+@media print{body.print-tvc .topbar,body.print-tvc .site-head,body.print-tvc .crumbs,body.print-tvc .page-head,body.print-tvc .related,body.print-tvc .site-foot,body.print-tvc .body>*:not(#tvcheck),body.print-tvc .tvc-btns,body.print-tvc .tvc-msg{display:none!important}body.print-tvc .tvc{border:0;margin:0}body.print-tvc .tvc label:not(:has(input:checked)){display:none}}

@@ -9,6 +9,7 @@
     <!--products:ID,ID-->     商品カード（画像なしの商品は文字の紹介枠）
     <!--compare {...} -->     画像付き比較表 {"ids":[..],"rows":[["見出し",[各列..]],..]}
     <!--pick {...} -->        1点ずつの理由 {"id","label","text","check"}
+    <!--part:NAME-->          _parts/NAME.html をそのまま入れる（確認表など）
 - トップ（index.html）・商品一覧（products.html）・sitemap.xml はこのファイルの中で組み立てる。
 """
 import html
@@ -129,6 +130,7 @@ def pick_block(spec):
 
 
 def render_body(body):
+    body = re.sub(r"<!--part:([a-z0-9_]+)-->", lambda m: (ROOT / "_parts" / f"{m.group(1)}.html").read_text(), body)   # 確認表など手作りの部品
     body = re.sub(r"<!--products:([^>]*?)-->", lambda m: products_block(m.group(1).split(",")), body)
     body = re.sub(r"<!--compare (\{.*?\}) -->", lambda m: compare_block(json.loads(m.group(1))), body, flags=re.S)
     body = re.sub(r"<!--pick (\{.*?\}) -->", lambda m: pick_block(json.loads(m.group(1))), body, flags=re.S)
@@ -153,6 +155,7 @@ def layout(name, title, desc, main, canonical=None):
 <meta name="google-site-verification" content="TYxn7cLTBYkx8TDolJTxqknTQWETa7dTB6_sNdVpRcA">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
+<script>document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[rel~=sponsored],.banner a,.pick-ban a');if(a&&window.gtag)gtag('event','aff_click',{{link_domain:a.hostname}});}});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Zen+Old+Mincho:wght@600;700&amp;display=swap" rel="stylesheet">
