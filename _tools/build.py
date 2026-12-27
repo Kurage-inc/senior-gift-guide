@@ -23,6 +23,10 @@ SITE = "親の暮らし見守りガイド"
 
 DATA = json.loads((ROOT / "_data/products.json").read_text())
 CATS = dict(DATA["categories"])
+AMAZON_TAG = "mimamori01-22"   # 2026-12-27〜 このサイト専用のトラッキングID（旧: kurage0b0-22 は他サイトと共用）
+for _p in DATA["products"]:   # Amazon のリンクは必ずこのサイトの ID にそろえる（夜間作業で別の ID が入っても直す）
+    if _p.get("store") == "amazon" and "amazon.co.jp" in _p.get("url", ""):
+        _p["url"] = re.sub(r"([?&])tag=[^&]*", r"\1tag=" + AMAZON_TAG, _p["url"]) if "tag=" in _p["url"] else _p["url"] + ("&" if "?" in _p["url"] else "?") + "tag=" + AMAZON_TAG
 PROD = {p["id"]: p for p in DATA["products"]}
 
 # 気がかり（トップの主役）。page は content/ のページ名
