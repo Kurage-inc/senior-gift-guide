@@ -162,7 +162,7 @@ def wait_live(strings, timeout=900):
                 hit = False
                 for n in ["products"] + [p for p in pages() if p != "products"]:
                     if s in (ROOT / f"{n}.html").read_text():
-                        with urllib.request.urlopen(f"{BASE}{n}?v={int(time.time())}", timeout=30)   # .html なしが正（Python3.10 の urllib は 308 転送をたどれない） as r:
+                        with urllib.request.urlopen(f"{BASE}{n}?v={int(time.time())}", timeout=30) as r:   # .html なしが正（Python3.10 の urllib は 308 転送をたどれない）
                             hit = s in r.read().decode("utf-8", "ignore")
                         break
                 ok = ok and hit
