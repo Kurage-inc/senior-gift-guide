@@ -72,7 +72,7 @@
 <p class="tvc-note">この確認表は選び方の目安です。食事の制限や、むせる・やせるといった変化は、かかりつけ医などに相談してください。</p>
 <div class="tvc-btns"><button type="button" class="btn" data-act="copy">まとめをコピー</button><button type="button" class="btn" data-act="line">LINEで家族に送る</button><button type="button" class="btn tvc-sub" data-act="print">印刷する</button><button type="button" class="tvc-reset" data-act="reset">最初からやり直す</button></div>
 <p class="tvc-msg"></p></div>
-<script type="application/json">{"name": "shokuji", "title": "親の食事 確認表", "questions": [{"id": "q1", "short": "冷蔵庫の中", "type": "radio", "q": "冷蔵庫の中は？", "options": [["old", "賞味期限切れや、同じ物がたくさんある"], ["empty", "空っぽに近い"], ["ok", "整っている"], ["unseen", "まだ見ていない"]]}, {"id": "q2", "short": "体つきの変化", "type": "radio", "q": "前に会ったときより、やせた感じがある？", "options": [["thin", "やせた感じがある"], ["same", "変わらない"], ["unk", "分からない"]]}, {"id": "q3", "short": "料理", "type": "radio", "q": "料理はしている？", "options": [["self", "自分で作っている"], ["tired", "面倒になってきた・品数が減った"], ["none", "ほとんど作らない"]]}, {"id": "q4", "short": "噛む・飲み込む", "type": "radio", "q": "食事のときにむせる、固い物を避けるといった様子は？", "options": [["yes", "ある"], ["no", "ない"], ["unk", "分からない"]]}, {"id": "q5", "short": "食事の制限", "type": "radio", "q": "医師から、塩分や糖質などの食事の制限を言われている？", "options": [["yes", "言われている"], ["no", "言われていない"], ["unk", "分からない"]]}, {"id": "q6", "short": "冷凍庫の空き", "type": "radio", "q": "冷凍庫の空きは？", "options": [["ok", "お弁当が数個は入る"], ["full", "ほとんど入らない"], ["unseen", "見ていない"]]}, {"id": "q7", "short": "電子レンジ", "type": "radio", "q": "電子レンジを使いこなせている？", "options": [["yes", "使いこなせている"], ["no", "操作に迷っている"]]}, {"id": "q8", "short": "一緒に暮らす人", "type": "radio", "q": "親は一人暮らし？", "options": [["one", "一人暮らし"], ["two", "夫婦2人"]]}, {"id": "q9", "short": "受け取り", "type": "radio", "q": "荷物が届く時間に、家にいることが多い？", "options": [["yes", "だいたい家にいる"], ["no", "留守がち"], ["unk", "分からない"]]}, {"id": "q10", "short": "支払い", "type": "radio", "q": "費用はだれが払う？", "options": [["parent", "親が払う"], ["family", "家族が払う"], ["undecided", "まだ決めていない"]]}], "directions": [{"if": {"q1": ["old", "empty"], "q2": ["thin"]}, "text": "冷蔵庫の様子と体つきの変化が気になるので、宅配食を選ぶ前に、かかりつけ医や地域包括支援センターに相談する"}, {"if": {"q5": ["yes"]}, "text": "制限のある食事を選ぶ前に、どの程度の制限かを医師や管理栄養士に確かめる"}, {"if": {"q4": ["yes"]}, "text": "噛む・飲み込む力に合わせて、やわらかさ（ソフト・ムースなど）を選べる宅配食を候補にする。むせる様子が続くなら、かかりつけ医や歯科にも相談する"}, {"if": {"q3": ["tired", "none"], "q4": ["no", "unk"], "q7": ["yes"]}, "text": "電子レンジで温めるだけの冷凍弁当を候補にする"}, {"if": {"q3": ["self"]}, "text": "自分で作れているなら、野菜の多い惣菜を1品足す使い方から始める"}, {"if": {"q8": ["two"], "q3": ["tired", "none"]}, "text": "夫婦2人なら、2人前で届く冷蔵のおかずも候補にする（冷蔵庫の空きを確かめる）"}, {"if": {"q6": ["full"]}, "text": "冷凍庫に入らないと続かないので、先に冷凍庫を整理するか、届く量の少ないプランから始める"}, {"if": {"q7": ["no"]}, "text": "電子レンジの操作に迷っているなら、使うボタンに印を付けるなど、温め方を一緒に確かめてから申し込む"}, {"if": {"q9": ["no"]}, "text": "留守がちなら、届く日や受け取り方を選べるかを、申し込む前に確かめる"}, {"if": {"q10": ["undecided"]}, "text": "だれが払うかと、定期便の止め方・休み方を家族で先に決めておく"}], "todo": [{"if": {"q1": ["unseen", ""]}, "text": "冷蔵庫の中（賞味期限切れや同じ物が多くないか）"}, {"if": {"q2": ["unk", ""]}, "text": "前に会ったときより、やせていないか"}, {"if": {"q4": ["unk", ""]}, "text": "食事のときにむせる・固い物を避ける様子がないか（一緒に食事をして見る）"}, {"if": {"q5": ["unk", ""]}, "text": "医師から食事の制限を言われていないか"}, {"if": {"q6": ["unseen", ""]}, "text": "冷凍庫の空き（お弁当が数個入るか）"}, {"if": {"q9": ["unk", ""]}, "text": "荷物が届く時間に家にいることが多いか"}], "empty_direction": "今の答えからは、すぐに宅配食を申し込む必要は見当たりません。料理の様子が変わってきたら、もう一度確かめてください"}</script>
+<script type="application/json">{"name": "shokuji", "title": "親の食事 確認表", "questions": [{"id": "q1", "short": "冷蔵庫の中", "type": "radio", "q": "冷蔵庫の中は？", "options": [["old", "賞味期限切れや、同じ物がたくさんある"], ["empty", "空っぽに近い"], ["ok", "整っている"], ["unseen", "まだ見ていない"]]}, {"id": "q2", "short": "体つきの変化", "type": "radio", "q": "前に会ったときより、やせた感じがある？", "options": [["thin", "やせた感じがある"], ["same", "変わらない"], ["unk", "分からない"]]}, {"id": "q3", "short": "料理", "type": "radio", "q": "料理はしている？", "options": [["self", "自分で作っている"], ["tired", "面倒になってきた・品数が減った"], ["none", "ほとんど作らない"]]}, {"id": "q4", "short": "噛む・飲み込む", "type": "radio", "q": "食事のときにむせる、固い物を避けるといった様子は？", "options": [["yes", "ある"], ["no", "ない"], ["unk", "分からない"]]}, {"id": "q5", "short": "食事の制限", "type": "radio", "q": "医師から、塩分や糖質などの食事の制限を言われている？", "options": [["yes", "言われている"], ["no", "言われていない"], ["unk", "分からない"]]}, {"id": "q6", "short": "冷凍庫の空き", "type": "radio", "q": "冷凍庫の空きは？", "options": [["ok", "お弁当が数個は入る"], ["full", "ほとんど入らない"], ["unseen", "見ていない"]]}, {"id": "q7", "short": "電子レンジ", "type": "radio", "q": "電子レンジを使いこなせている？", "options": [["yes", "使いこなせている"], ["no", "操作に迷っている"]]}, {"id": "q8", "short": "一緒に暮らす人", "type": "radio", "q": "親は一人暮らし？", "options": [["one", "一人暮らし"], ["two", "夫婦2人"]]}, {"id": "q9", "short": "受け取り", "type": "radio", "q": "荷物が届く時間に、家にいることが多い？", "options": [["yes", "だいたい家にいる"], ["no", "留守がち"], ["unk", "分からない"]]}, {"id": "q10", "short": "支払い", "type": "radio", "q": "費用はだれが払う？", "options": [["parent", "親が払う"], ["family", "家族が払う"], ["undecided", "まだ決めていない"]]}], "directions": [{"if": {"q1": ["old", "empty"], "q2": ["thin"]}, "text": "冷蔵庫の様子と体つきの変化が気になるので、宅配食を選ぶ前に、かかりつけ医や地域包括支援センターに相談する"}, {"if": {"q5": ["yes"]}, "text": "制限のある食事を選ぶ前に、どの程度の制限かを医師や管理栄養士に確かめる"}, {"if": {"q4": ["yes"]}, "text": "噛む・飲み込む力に合わせて、やわらかさ（ソフト・ムースなど）を選べる宅配食を候補にする。むせる様子が続くなら、かかりつけ医や歯科にも相談する", "go": ["a8-shokurakuzen"]}, {"if": {"q3": ["tired", "none"], "q4": ["no", "unk"], "q7": ["yes"]}, "text": "電子レンジで温めるだけの冷凍弁当を候補にする", "go": ["a8-delipicks"]}, {"if": {"q3": ["self"]}, "text": "自分で作れているなら、野菜の多い惣菜を1品足す使い方から始める", "go": ["a8-greenspoon"]}, {"if": {"q8": ["two"], "q3": ["tired", "none"]}, "text": "夫婦2人なら、2人前で届く冷蔵のおかずも候補にする（冷蔵庫の空きを確かめる）", "go": ["a8-tsuklio"]}, {"if": {"q6": ["full"]}, "text": "冷凍庫に入らないと続かないので、先に冷凍庫を整理するか、届く量の少ないプランから始める"}, {"if": {"q7": ["no"]}, "text": "電子レンジの操作に迷っているなら、使うボタンに印を付けるなど、温め方を一緒に確かめてから申し込む"}, {"if": {"q9": ["no"]}, "text": "留守がちなら、届く日や受け取り方を選べるかを、申し込む前に確かめる"}, {"if": {"q10": ["undecided"]}, "text": "だれが払うかと、定期便の止め方・休み方を家族で先に決めておく"}], "todo": [{"if": {"q1": ["unseen", ""]}, "text": "冷蔵庫の中（賞味期限切れや同じ物が多くないか）"}, {"if": {"q2": ["unk", ""]}, "text": "前に会ったときより、やせていないか"}, {"if": {"q4": ["unk", ""]}, "text": "食事のときにむせる・固い物を避ける様子がないか（一緒に食事をして見る）"}, {"if": {"q5": ["unk", ""]}, "text": "医師から食事の制限を言われていないか"}, {"if": {"q6": ["unseen", ""]}, "text": "冷凍庫の空き（お弁当が数個入るか）"}, {"if": {"q9": ["unk", ""]}, "text": "荷物が届く時間に家にいることが多いか"}], "empty_direction": "今の答えからは、すぐに宅配食を申し込む必要は見当たりません。料理の様子が変わってきたら、もう一度確かめてください", "goods": {"a8-shokurakuzen": {"name": "食楽膳", "url": "https://px.a8.net/svt/ejp?a8mat=4BIWSF+1Y998Y+5VTA+5YJRM", "pr": true}, "a8-delipicks": {"name": "DELIPICKS（旧CHEFBOX）の冷凍弁当", "url": "https://px.a8.net/svt/ejp?a8mat=4BIWSF+2D53DE+4WD6+60WN6", "pr": true}, "a8-greenspoon": {"name": "GREEN SPOON", "url": "https://px.a8.net/svt/ejp?a8mat=4BIWSF+25EGIA+4H72+6FP1U", "pr": true}, "a8-tsuklio": {"name": "ツクリオ（旧つくりおき.jp）の冷蔵おかず", "url": "https://px.a8.net/svt/ejp?a8mat=4BIWSF+20MZO2+57YO+5YJRM", "pr": true}}}</script>
 </section>
 <h2>帰省したら、ここを見る</h2>
 <ul class="check">
@@ -86,7 +86,10 @@
 
 <script>/* 確認表の共通部品（2026-12-27〜）。設定は _data/checklists/<名前>.json、表の HTML は build.py が作る。
    回答はこの端末の localStorage だけに置く。GA4 には回数のイベントだけ送り、回答の中身は送らない。
-   条件の書き方: {"q2":["yes"]} … q2 が yes／{"q5":["hp","opt"]} … どれかが選ばれている／""＝未回答／"!x"＝x ではない */
+   条件の書き方: {"q2":["yes"]} … q2 が yes／{"q5":["hp","opt"]} … どれかが選ばれている／""＝未回答／"!x"＝x ではない
+   "any":[{…},{…}] … どれか1つを満たせばよい（"if" と併用すると両方）
+   "go":["商品ID","#見出しid"] … 方向の下に商品（build.py が名前と URL に変換して cfg.goods に入れる）やページ内の見出しへのリンクを出す。
+   まとめの文（コピー・LINE）には商品名だけを入れ、広告リンクは入れない。 */
 (function(){
   function init(sec){
     var cfg=JSON.parse(sec.querySelector("script[type='application/json']").textContent);
@@ -104,22 +107,33 @@
       var neg=want.filter(function(w){return w.charAt(0)==="!";}).map(function(w){return w.slice(1);}), pos=want.filter(function(w){return w.charAt(0)!=="!";});
       if(neg.length&&vals.some(function(x){return neg.indexOf(x)>=0;})) return false;
       return !pos.length||vals.some(function(x){return pos.indexOf(x)>=0;}); }); }
-    function plan(a){ var d=cfg.directions.filter(function(r){return hit(a,r["if"]);}).map(function(r){return r.text;});
-      var t=cfg.todo.filter(function(r){return hit(a,r["if"]);}).map(function(r){return r.text;});
+    function ok(a,r){ return hit(a,r["if"]||{})&&(!r.any||r.any.some(function(c){return hit(a,c);})); }
+    function plan(a){ var dr=cfg.directions.filter(function(r){return ok(a,r);}), d=dr.map(function(r){return r.text;});
+      var t=cfg.todo.filter(function(r){return ok(a,r);}).map(function(r){return r.text;});
       var uq=function(x,i,arr){return arr.indexOf(x)===i;}; d=d.filter(uq); t=t.filter(uq);
       var need=cfg.questions.filter(function(q){return q.type!=="text";});
       if(!d.length&&need.every(function(q){var v=a[q.id];return Array.isArray(v)?v.length:v;})) d.push(cfg.empty_direction);
-      return {d:d,t:t}; }
+      var go={}; dr.forEach(function(r){ go[r.text]=r.go||[]; });
+      return {d:d,t:t,go:go}; }
+    function gname(g){ var x=(cfg.goods||{})[g]; return x?x.name:""; }
     function label(q,v){ if(q.type==="text") return v; var m={}; q.options.forEach(function(o){m[o[0]]=o[1];});
       return Array.isArray(v)?v.map(function(x){return m[x];}).join("・"):(m[v]||""); }
     function text(a,p){ var s="【"+cfg.title+"】"+new Date().toLocaleDateString("ja-JP")+"\n";
       cfg.questions.forEach(function(q){ s+="・"+q.short+"："+(label(q,a[q.id])||"未回答")+"\n"; });
-      s+="\n▼考えられる方向\n"+(p.d.length?p.d.map(function(x){return "・"+x;}).join("\n"):"・（まだ答えが足りません）");
+      s+="\n▼考えられる方向\n"+(p.d.length?p.d.map(function(x){ var n=(p.go[x]||[]).map(gname).filter(Boolean);
+        return "・"+x+(n.length?"（候補："+n.join("／")+"）":""); }).join("\n"):"・（まだ答えが足りません）");
       s+="\n\n▼まだ確かめていないこと\n"+(p.t.length?p.t.map(function(x){return "・"+x;}).join("\n"):"・なし");
       return s+"\n\n"+location.origin+location.pathname; }
     function li(ul,arr,empty){ ul.innerHTML=""; (arr.length?arr:[empty]).forEach(function(x){var e=document.createElement("li");e.textContent=x;ul.appendChild(e);}); }
     function update(save){ var a=read(), p=plan(a);
       li(sec.querySelector(".tvc-dir"),p.d,"上の質問に答えると、ここにまとまります。");
+      [].slice.call(sec.querySelectorAll(".tvc-dir li")).forEach(function(el){ (p.go[el.textContent]||[]).forEach(function(g){
+        var a2=document.createElement("a"), x=(cfg.goods||{})[g];
+        if(g.charAt(0)==="#"){ a2.href=g; a2.textContent="→ このページの説明を読む"; }
+        else if(x){ a2.href=x.url; a2.textContent="→ "+x.name+"を見る"+(x.pr?"（PR）":""); a2.rel="nofollow sponsored noopener"; a2.target="_blank"; }
+        else return;
+        a2.className="tvc-go"; a2.addEventListener("click",function(){ if(window.gtag) gtag("event","checklist_go",{checklist:cfg.name,item:g}); });
+        el.appendChild(a2); }); });
       li(sec.querySelector(".tvc-todo"),p.t,"ありません。この内容で候補を比べられます。");
       if(save){ try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){} ev("checklist_start",1);
         if(cfg.questions.every(function(q){var v=a[q.id];return q.type==="text"||(Array.isArray(v)?v.length:v);})) ev("checklist_complete",1); }

@@ -252,3 +252,8 @@ img{max-width:100%}
 @media (max-width:640px){.tvc-form{padding:6px 14px 0}.tvc-out{margin:16px 14px 0;padding:16px}.tvc-head{padding:16px 14px}.tvc-btns .btn{flex:1 1 100%}}
 @media print{body.print-tvc .topbar,body.print-tvc .site-head,body.print-tvc .crumbs,body.print-tvc .page-head,body.print-tvc .related,body.print-tvc .site-foot,body.print-tvc .body>*:not(#tvcheck):not(.tvc-printing),body.print-tvc .tvc-btns,body.print-tvc .tvc-msg{display:none!important}body.print-tvc .tvc{border:0;margin:0}body.print-tvc .tvc label:not(:has(input:checked)){display:none}}
 
+.tvc-dir a.tvc-go{display:inline-block;margin:6px 10px 2px 0;padding:6px 12px;background:#fff;border:1px solid #5c7a56;border-radius:999px;color:#3f5a3a;font-size:13px;font-weight:700;text-decoration:none}
+.tvc-dir a.tvc-go:hover{background:#eef3ec}
+@media print{.tvc-dir a.tvc-go{border:0;padding:0;font-weight:400}}
+.reads.guides{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+@media (max-width:640px){.reads.guides{grid-template-columns:1fr}}

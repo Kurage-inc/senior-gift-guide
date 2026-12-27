@@ -146,7 +146,15 @@ def checklist_block(name):
             tp = "checkbox" if q["type"] == "check" else "radio"
             ctl = "".join(f'<label><input type="{tp}" name="{q["id"]}" value="{e(v)}">{e(lb)}</label>' for v, lb in q["options"])
         qs += f'<fieldset><legend><b>{i}</b>{e(q["q"])}</legend>{hint}{ctl}</fieldset>\n'
-    cfg = json.dumps({k: c[k] for k in ("name", "title", "questions", "directions", "todo", "empty_direction")}, ensure_ascii=False).replace("</", "<\\/")
+    goods = {}
+    for r in c["directions"]:
+        for g in r.get("go", []):
+            if g.startswith("#"):
+                continue
+            p = PROD[g]   # 無い ID ならビルドを止める（夜間作業の書き間違いを公開しない）
+            goods[g] = {"name": re.sub(r"（.*?）$", "", p["name"]), "url": p["url"], "pr": True}
+    c["goods"] = goods
+    cfg = json.dumps({k: c[k] for k in ("name", "title", "questions", "directions", "todo", "empty_direction", "goods")}, ensure_ascii=False).replace("</", "<\\/")
     return f"""<section id="{c['anchor']}" class="tvc" data-checklist="{c['name']}">
 <div class="tvc-head"><span class="label">帰省中に使う確認表</span><h2>{e(c['heading'])}</h2><p>{e(c['lead'])}回答はこの端末の中にだけ残り、運営者には届きません。</p></div>
 <form class="tvc-form" onsubmit="return false">
@@ -225,7 +233,7 @@ def thumb_of(page):
 
 
 def content_page(page, pages):
-    kind = {"worry": "気がかりから探す", "info": "このサイトについて"}.get(page["kind"], "読みもの")
+    kind = {"worry": "気がかりから探す", "info": "このサイトについて", "guide": "道具の種類を比べる"}.get(page["kind"], "読みもの")
     n = len(set(re.findall(r'"id":"([^"]+)"', page["body"])) | {i for m in re.findall(r"<!--products:([^>]*?)-->", page["body"]) for i in m.split(",")})
     info = (f'<b>このページについて</b><br>{"紹介している商品：" + str(n) + "点<br>" if n else ""}'
             '価格は確認日つきで掲載し、それ以外はリンク先で確認する形です<br>広告リンクを含みます（詳しくはページ下部）')
@@ -233,7 +241,8 @@ def content_page(page, pages):
         info = '<b>運営</b><br>親の暮らし見守りガイド（個人で運営しています）<br><a href="contact.html">お問い合わせフォーム</a>' 
     others = [w for w in WORRIES if w["page"] != page["name"]]
     rel_w = "".join(f'<a href="{w["page"]}.html">{img(PROD[w["pics"][0]]) if w["pics"] else "<div class=ph>" + w.get("ph", "") + "</div>"}<span>{e(w["q"])}</span></a>' for w in others[:4])
-    rel_r = "".join(f'<a href="{r}.html">{thumb_of(pages[r])}<span>{e(pages[r]["h1"])}</span></a>' for r in READS if r != page["name"])
+    guides = sorted(n for n, p in pages.items() if p["kind"] == "guide")
+    rel_r = "".join(f'<a href="{r}.html">{thumb_of(pages[r])}<span>{e(pages[r]["h1"])}</span></a>' for r in guides + READS if r != page["name"])
     main = f"""<div class="wrap crumbs"><a href="index.html">トップ</a><span>›</span><span>{kind}</span><span>›</span><span>{e(page["h1"])}</span></div>
 <div class="wrap"><div class="page-head"><div class="txt"><span class="kicker">{kind}</span><h1>{e(page["h1"])}</h1><p>{page["lead"]}</p></div><div class="info">{info}</div></div></div>
 <main class="wrap"><div class="body">
@@ -258,6 +267,15 @@ def yt_section():
     return (f'<section class="wrap section yt" id="youtube"><div class="sec-head"><h2>YouTube「{e(y["name"])}」</h2><span>姉妹チャンネル</span></div>'
             f'<p class="yt-lead">{e(y["lead"])}</p><div class="ytgrid">{cards}</div>'
             f'<a class="btn yt-btn" href="{e(y["url"])}" target="_blank" rel="noopener">チャンネルを見る（YouTube）</a></section>')
+
+
+def guides_section(pages):
+    """道具の種類を比べる記事（kind "guide"）の一覧。1本もなければ出さない（2026-12-27〜）"""
+    gs = [p for p in pages.values() if p["kind"] == "guide"]
+    if not gs:
+        return ""
+    items = "".join(f'<a href="{p["name"]}.html">{thumb_of(p)}<div><b>{e(p["h1"])}</b><small>{e(p["description"][:46])}…</small></div></a>' for p in sorted(gs, key=lambda p: p["name"]))
+    return f'<section class="wrap section" id="guides"><div class="sec-head"><h2>道具の種類を比べる</h2><span>方式や形の違いから、親の家に合うものを</span></div><div class="reads guides">{items}</div></section>'
 
 
 def index_page(pages):
@@ -295,6 +313,7 @@ def index_page(pages):
 <div class="sidefeat">{side}</div>
 </section>
 <section class="wrap section" id="worry"><div class="sec-head"><h2>気がかりから探す</h2><span>帰省のとき、こんなことに気づいたら</span></div><div class="worries">{worries}</div></section>
+{guides_section(pages)}
 <section class="wrap section"><div class="sec-head"><h2>この冬の定番</h2><span>編集部が紹介基準で選んだ5点</span></div><div class="rank">{rank}</div></section>
 <section class="wrap section"><div class="sec-head"><h2>カテゴリから探す</h2><span>全{len(PROD)}点</span></div><div class="cats">{cats}</div></section>
 <section class="wrap section"><div class="two"><div class="main reads"><div class="sec-head"><h2>読みもの</h2></div>{reads}</div>
