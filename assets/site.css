@@ -250,4 +250,5 @@ img{max-width:100%}
 .tvc-reset{background:none;border:0;color:#6b645a;text-decoration:underline;cursor:pointer;font-size:13px;min-height:44px;font-family:inherit}
 .tvc-msg{font-size:13px;color:#5c7a56;min-height:1.2em;margin:8px 0 0}
 @media (max-width:640px){.tvc-form{padding:6px 14px 0}.tvc-out{margin:16px 14px 0;padding:16px}.tvc-head{padding:16px 14px}.tvc-btns .btn{flex:1 1 100%}}
-@media print{body.print-tvc .topbar,body.print-tvc .site-head,body.print-tvc .crumbs,body.print-tvc .page-head,body.print-tvc .related,body.print-tvc .site-foot,body.print-tvc .body>*:not(#tvcheck),body.print-tvc .tvc-btns,body.print-tvc .tvc-msg{display:none!important}body.print-tvc .tvc{border:0;margin:0}body.print-tvc .tvc label:not(:has(input:checked)){display:none}}
+@media print{body.print-tvc .topbar,body.print-tvc .site-head,body.print-tvc .crumbs,body.print-tvc .page-head,body.print-tvc .related,body.print-tvc .site-foot,body.print-tvc .body>*:not(#tvcheck):not(.tvc-printing),body.print-tvc .tvc-btns,body.print-tvc .tvc-msg{display:none!important}body.print-tvc .tvc{border:0;margin:0}body.print-tvc .tvc label:not(:has(input:checked)){display:none}}
+

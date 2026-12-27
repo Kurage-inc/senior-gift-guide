@@ -9,7 +9,8 @@
     <!--products:ID,ID-->     商品カード（画像なしの商品は文字の紹介枠）
     <!--compare {...} -->     画像付き比較表 {"ids":[..],"rows":[["見出し",[各列..]],..]}
     <!--pick {...} -->        1点ずつの理由 {"id","label","text","check"}
-    <!--part:NAME-->          _parts/NAME.html をそのまま入れる（確認表など）
+    <!--part:NAME-->          _parts/NAME.html をそのまま入れる（テレビの音の確認表）
+    <!--checklist:NAME-->     確認表（_data/checklists/NAME.json）
 - トップ（index.html）・商品一覧（products.html）・sitemap.xml はこのファイルの中で組み立てる。
 """
 import html
@@ -133,7 +134,35 @@ def pick_block(spec):
             f'<p class="chk">帰省のときに確かめる：{e(spec["check"])}</p>{btn(p, "公式サイトで料金を見る" if p["store"] in ("a8", "moshimo") else STORE[p["store"]].replace("見る", "価格を見る"))}</div></div>')
 
 
+def checklist_block(name):
+    """確認表（_data/checklists/NAME.json → 表の HTML。動きは _parts/checklist_engine.js）"""
+    c = json.loads((ROOT / "_data" / "checklists" / f"{name}.json").read_text())
+    qs = ""
+    for i, q in enumerate(c["questions"], 1):
+        hint = f'<p class="tvc-hint">{e(q["hint"])}</p>' if q.get("hint") else ""
+        if q["type"] == "text":
+            ctl = f'<input type="text" name="{q["id"]}" maxlength="60" placeholder="{e(q.get("placeholder", ""))}" autocomplete="off">'
+        else:
+            tp = "checkbox" if q["type"] == "check" else "radio"
+            ctl = "".join(f'<label><input type="{tp}" name="{q["id"]}" value="{e(v)}">{e(lb)}</label>' for v, lb in q["options"])
+        qs += f'<fieldset><legend><b>{i}</b>{e(q["q"])}</legend>{hint}{ctl}</fieldset>\n'
+    cfg = json.dumps({k: c[k] for k in ("name", "title", "questions", "directions", "todo", "empty_direction")}, ensure_ascii=False).replace("</", "<\\/")
+    return f"""<section id="{c['anchor']}" class="tvc" data-checklist="{c['name']}">
+<div class="tvc-head"><span class="label">帰省中に使う確認表</span><h2>{e(c['heading'])}</h2><p>{e(c['lead'])}回答はこの端末の中にだけ残り、運営者には届きません。</p></div>
+<form class="tvc-form" onsubmit="return false">
+{qs}</form>
+<div class="tvc-out" aria-live="polite"><h3>考えられる方向</h3><ul class="tvc-dir"></ul><h3>まだ確かめていないこと</h3><ul class="tvc-todo"></ul>
+<p class="tvc-note">{e(c['note'])}</p>
+<div class="tvc-btns"><button type="button" class="btn" data-act="copy">まとめをコピー</button><button type="button" class="btn" data-act="line">LINEで家族に送る</button><button type="button" class="btn tvc-sub" data-act="print">印刷する</button><button type="button" class="tvc-reset" data-act="reset">最初からやり直す</button></div>
+<p class="tvc-msg"></p></div>
+<script type="application/json">{cfg}</script>
+</section>"""
+
+
 def render_body(body):
+    if "<!--checklist:" in body:   # 確認表は共通の動きを1回だけ入れる
+        body = re.sub(r"<!--checklist:([a-z0-9_]+)-->", lambda m: checklist_block(m.group(1)), body)
+        body += "\n<script>" + (ROOT / "_parts" / "checklist_engine.js").read_text() + "</script>"
     body = re.sub(r"<!--part:([a-z0-9_]+)-->", lambda m: (ROOT / "_parts" / f"{m.group(1)}.html").read_text(), body)   # 確認表など手作りの部品
     body = re.sub(r"<!--products:([^>]*?)-->", lambda m: products_block(m.group(1).split(",")), body)
     body = re.sub(r"<!--compare (\{.*?\}) -->", lambda m: compare_block(json.loads(m.group(1))), body, flags=re.S)

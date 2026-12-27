@@ -30,7 +30,7 @@ PYBIN = Path.home() / ".pyenv/versions/3.10.12/bin"
 NODE = "/opt/homebrew/bin/node"
 BASE = "https://oya-mimamori.pages.dev/"   # 2026-12-27 Cloudflare Pages へ移行（旧: kurage-inc.github.io/senior-gift-guide/）
 ENV = Path("/Volumes/HDPH-UT/ClaudeWork/Desktop/For Claude/株価分析/毎月分配型/.env")   # Gmail の送信設定（中身は表示しない）
-ALLOWED = re.compile(r"^(_data/products\.json|_data/worries\.json|_content/[a-z0-9_-]+\.html)$")
+ALLOWED = re.compile(r"^(_data/products\.json|_data/worries\.json|_content/[a-z0-9_-]+\.html|_data/checklists/[a-z0-9_]+\.json)$")   # 確認表は 2026-12-27〜
 LIMIT_RE = re.compile(r"usage limit|limit reached|rate limit|hit your .*limit|5-hour limit|weekly limit|resets \d", re.I)
 ARTICLE_GAP = 3   # 記事は前の記事から3日以上あける（週2〜3本）
 
