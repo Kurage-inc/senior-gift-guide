@@ -29,7 +29,7 @@ WORRIES = json.loads((ROOT / "_data" / "worries.json").read_text())  # 気がか
 GA_ID = "G-0H92XFE1BY"  # GA4 測定ID
 READS = ["checklist", "newyear", "gift", "standard"]  # 読みもの
 TOP_RANK = ["B0FHVYQR8H", "B0CPY9WBDV", "B0D8HJTJPP", "B08L9LWWTX", "B07QL4685N"]
-STORE = {"amazon": "Amazonで見る", "rakuten": "楽天市場で見る", "a8": "公式サイトを見る"}
+STORE = {"amazon": "Amazonで見る", "rakuten": "楽天市場で見る", "a8": "公式サイトを見る", "moshimo": "公式サイトを見る"}   # moshimo＝もしもアフィリエイト（2026-12-27〜）
 REL = 'rel="nofollow sponsored noopener" target="_blank"'
 
 e = html.escape
@@ -125,7 +125,7 @@ def pick_block(spec):
     vis = img(p) if p.get("img") else f'<div class="pick-ban">{banner(p)}</div>'
     return (f'<div class="pick">{vis}<div class="txt"><span class="kicker">{e(spec["label"])}</span>'
             f'<h3>{e(p["name"])}</h3><p>{e(spec["text"])}</p>'
-            f'<p class="chk">帰省のときに確かめる：{e(spec["check"])}</p>{btn(p, "公式サイトで料金を見る" if p["store"] == "a8" else STORE[p["store"]].replace("見る", "価格を見る"))}</div></div>')
+            f'<p class="chk">帰省のときに確かめる：{e(spec["check"])}</p>{btn(p, "公式サイトで料金を見る" if p["store"] in ("a8", "moshimo") else STORE[p["store"]].replace("見る", "価格を見る"))}</div></div>')
 
 
 def render_body(body):
