@@ -96,9 +96,36 @@
    "img": "https://m.media-amazon.com/images/P/B0FPWVQ4LB.09.LZZZZZZZ.jpg",
    "reason": "暖める道具ではなく乾燥対策。給水と手入れを誰がするかを先に決める。",
    "worries": [
-    "samui"
+    "samui",
+    "kashitsuki"
    ],
    "rakuten": "https://hb.afl.rakuten.co.jp/hgc/5b1cf41b.7dec8a8a.5b1cf41c.b7ddf811/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25B7%25E3%2583%25A3%25E3%2583%25BC%25E3%2583%2597%2520%25E3%2583%258F%25E3%2582%25A4%25E3%2583%2596%25E3%2583%25AA%25E3%2583%2583%25E3%2583%2589%25E5%25BC%258F%25E5%258A%25A0%25E6%25B9%25BF%25E5%2599%25A8%2520HV-T75-W%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25B7%25E3%2583%25A3%25E3%2583%25BC%25E3%2583%2597%2520%25E3%2583%258F%25E3%2582%25A4%25E3%2583%2596%25E3%2583%25AA%25E3%2583%2583%25E3%2583%2589%25E5%25BC%258F%25E5%258A%25A0%25E6%25B9%25BF%25E5%2599%25A8%2520HV-T75-W%2F"
+  },
+  {
+   "id": "B0FH8WJXRM",
+   "name": "象印 スチーム式加湿器 EE-DF50-WA",
+   "cat": "kurashi",
+   "store": "amazon",
+   "url": "https://www.amazon.co.jp/dp/B0FH8WJXRM?tag=mimamori01-22",
+   "img": "https://m.media-amazon.com/images/P/B0FH8WJXRM.09.LZZZZZZZ.jpg",
+   "reason": "水を沸かして蒸気で加湿するスチーム式。フィルターがなく手入れは容器を拭く・クエン酸洗浄。加湿時の消費電力は410Wと大きめ。",
+   "worries": [
+    "kashitsuki"
+   ],
+   "rakuten": "https://hb.afl.rakuten.co.jp/hgc/5b1cf41b.7dec8a8a.5b1cf41c.b7ddf811/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E8%25B1%25A1%25E5%258D%25B0%2520EE-DF50%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E8%25B1%25A1%25E5%258D%25B0%2520EE-DF50%2F"
+  },
+  {
+   "id": "B0CDG7BGF6",
+   "name": "パナソニック ヒーターレス気化式加湿機 FE-KXW05-W",
+   "cat": "kurashi",
+   "store": "amazon",
+   "url": "https://www.amazon.co.jp/dp/B0CDG7BGF6?tag=mimamori01-22",
+   "img": "https://m.media-amazon.com/images/P/B0CDG7BGF6.09.LZZZZZZZ.jpg",
+   "reason": "ヒーターを使わない気化式。消費電力は「強」で8Wと小さく、吹き出し口も熱くならない。フィルターとトレーの手入れが要る。",
+   "worries": [
+    "kashitsuki"
+   ],
+   "rakuten": "https://hb.afl.rakuten.co.jp/hgc/5b1cf41b.7dec8a8a.5b1cf41c.b7ddf811/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%2591%25E3%2583%258A%25E3%2582%25BD%25E3%2583%258B%25E3%2583%2583%25E3%2582%25AF%2520FE-KXW05%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%2591%25E3%2583%258A%25E3%2582%25BD%25E3%2583%258B%25E3%2583%2583%25E3%2582%25AF%2520FE-KXW05%2F"
   },
   {
    "id": "B08L9LWWTX",
@@ -511,7 +538,7 @@
    "store": "amazon",
    "url": "https://www.amazon.co.jp/dp/B001GZICWQ?tag=mimamori01-22",
    "img": "https://m.media-amazon.com/images/P/B001GZICWQ.09.LZZZZZZZ.jpg",
-   "reason": "浴室で座って体を洗うための小さな椅子。洗い場の広さと座面の高さを確認。",
+   "reason": "浴室で座って体を洗うための小さな椅子。幅37.5×奥行36cm、座面の高さは35〜45cm（公式、2026年12月28日確認）。洗い場の広さと座面の高さを確認。",
    "worries": [
     "kaigo"
    ],
