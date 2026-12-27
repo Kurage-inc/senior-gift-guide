@@ -17,7 +17,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = "https://kurage-inc.github.io/senior-gift-guide/"
+BASE = "https://oya-mimamori.pages.dev/"   # 2026-12-27 Cloudflare Pages へ移行（旧: kurage-inc.github.io/senior-gift-guide/）
 SITE = "親の暮らし見守りガイド"
 
 DATA = json.loads((ROOT / "_data/products.json").read_text())
@@ -141,7 +141,7 @@ def render_body(body):
 def layout(name, title, desc, main, canonical=None):
     nav = "".join(f'<a href="products.html#cat-{k}">{v}</a>' for k, v in CATS.items())
     foot = "".join(f'<a href="{w["page"]}.html">{w["q"].strip("「」")}</a>' for w in WORRIES)
-    url = BASE + (canonical if canonical is not None else f"{name}.html")
+    url = BASE + (canonical if canonical is not None else name)   # Cloudflare Pages は .html なしの住所が正（.html は 308 で転送される）
     return f"""<!doctype html>
 <html lang="ja">
 <head>
@@ -312,7 +312,7 @@ def main():
         out[f"{n}.html"] = content_page(p, pages)
     for f, s in out.items():
         (ROOT / f).write_text(s)
-    urls = [""] + [f for f in sorted(out) if f != "index.html"]
+    urls = [""] + [f[:-5] for f in sorted(out) if f != "index.html"]   # .html なし（Cloudflare Pages の正の住所）
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"<url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     # 画像のない商品カード・空の枠が出ていないかの簡易確認

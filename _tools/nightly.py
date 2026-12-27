@@ -5,7 +5,7 @@
  2. claude -p に NIGHTLY.md の指示で商品・記事を足してもらう（触れるのは _data と _content だけ）
  3. 触ってはいけないファイルが変わっていたら全部元に戻す
  4. build.py → 手元のページを実測（画像切れ・名前不一致・空枠・スマホの横はみ出し）→ だめなら元に戻す
- 5. commit / push → 公開ページに反映されるのを待って、公開ページを実測
+ 5. commit / push（GitHub に保存）→ _tools/deploy.py で Cloudflare Pages に公開 → 反映を待って公開ページを実測
  6. 記録は sgg-nightly/log.md。メールは失敗・要確認のときだけ。Claude の利用上限なら何もせず次の夜へ。
 
 使い方: python3 _tools/nightly.py [--dry]   （--dry は claude を呼ばずに確認だけ）
@@ -28,7 +28,7 @@ STATE, LOG, TONIGHT = WORK / "state.json", WORK / "log.md", WORK / "tonight.json
 CLAUDE = Path.home() / ".local/bin/claude"
 PYBIN = Path.home() / ".pyenv/versions/3.10.12/bin"
 NODE = "/opt/homebrew/bin/node"
-BASE = "https://kurage-inc.github.io/senior-gift-guide/"
+BASE = "https://oya-mimamori.pages.dev/"   # 2026-12-27 Cloudflare Pages へ移行（旧: kurage-inc.github.io/senior-gift-guide/）
 ENV = Path("/Volumes/HDPH-UT/ClaudeWork/Desktop/For Claude/株価分析/毎月分配型/.env")   # Gmail の送信設定（中身は表示しない）
 ALLOWED = re.compile(r"^(_data/products\.json|_data/worries\.json|_content/[a-z0-9_-]+\.html)$")
 LIMIT_RE = re.compile(r"usage limit|limit reached|rate limit|hit your .*limit|5-hour limit|weekly limit|resets \d", re.I)
@@ -162,7 +162,7 @@ def wait_live(strings, timeout=900):
                 hit = False
                 for n in ["products"] + [p for p in pages() if p != "products"]:
                     if s in (ROOT / f"{n}.html").read_text():
-                        with urllib.request.urlopen(f"{BASE}{n}.html?v={int(time.time())}", timeout=30) as r:
+                        with urllib.request.urlopen(f"{BASE}{n}?v={int(time.time())}", timeout=30)   # .html なしが正（Python3.10 の urllib は 308 転送をたどれない） as r:
                             hit = s in r.read().decode("utf-8", "ignore")
                         break
                 ok = ok and hit
@@ -220,6 +220,11 @@ def main(dry=False):
     except Exception as ex:  # noqa: BLE001
         log(f"push に失敗（コミットは手元に残っている）: {ex}")
         mail("【見守りガイド】公開（push）に失敗", f"今夜の変更はコミット済みですが、GitHub への push に失敗しました。\n\n{ex}\n\n{tn.get('summary', '')}"); return
+    try:   # 2026-12-27〜 公開先は Cloudflare Pages（GitHub は保存場所）
+        sh(str(PYBIN / "python3"), "_tools/deploy.py", timeout=900)
+    except Exception as ex:  # noqa: BLE001
+        log(f"Cloudflare への公開に失敗（GitHub には保存済み）: {ex}")
+        mail("【見守りガイド】公開（Cloudflare）に失敗", f"今夜の変更は GitHub に保存しましたが、Cloudflare Pages への公開に失敗しました。\n\n{ex}\n\n{tn.get('summary', '')}"); return
     st = json.loads(STATE.read_text()) if STATE.exists() else {}   # amz.py が夜のあいだに書いた分も含めて読み直す
     new_page = tn.get("new_page")
     if new_page and (ROOT / "_content" / f"{new_page}.html").exists():

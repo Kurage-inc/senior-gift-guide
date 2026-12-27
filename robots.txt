@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://kurage-inc.github.io/senior-gift-guide/sitemap.xml
+Sitemap: https://oya-mimamori.pages.dev/sitemap.xml

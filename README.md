@@ -1,6 +1,6 @@
 # 親の暮らし見守りガイド
 
-https://kurage-inc.github.io/senior-gift-guide/ （GitHub Pages・main ブランチの直下をそのまま公開）
+https://oya-mimamori.pages.dev/ （2026-12-27〜 Cloudflare Pages。`python3 _tools/build.py` → `python3 _tools/deploy.py` で公開。GitHub は保存場所。旧住所 kurage-inc.github.io/senior-gift-guide/ は gh-pages ブランチの転送ページ）
 
 ## コンセプト（2026-12-22〜）
 帰省で気づいた“気がかり”から選ぶ、親の暮らし用品店。王道ECの外枠（検索・カテゴリ・ランキング・商品グリッド）に、
