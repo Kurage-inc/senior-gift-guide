@@ -117,6 +117,14 @@ def page_status(names):
     return "\n".join(lines)
 
 
+def checkup():
+    """リンク切れ・Amazon 画像の消失・今夜照合する商品（機械で調べる分）"""
+    try:
+        return sh(str(PYBIN / "python3"), "_tools/linkcheck.py", "--n", "2", timeout=600).strip()
+    except Exception as ex:  # noqa: BLE001
+        return json.dumps({"error": f"点検の材料を作れなかった: {str(ex)[:200]}"}, ensure_ascii=False)
+
+
 def run_claude(article_ok, st):
     rules = (WORK / "NIGHTLY.md").read_text(encoding="utf-8")
     today = date.today()
@@ -124,7 +132,8 @@ def run_claude(article_ok, st):
            + ("- 今夜は記事を書いてよい（1本まで。商品追加だけでもよい）\n" if article_ok else f"- 今夜は記事を書かない（前の記事 {st.get('last_article')} から {ARTICLE_GAP} 日あける）。商品の追加だけ\n")
            + f"- Amazon 検索（amz.py）: {'今日はもう使えない' if st.get('amazon', {}).get('date') == today.isoformat() and st['amazon'].get('blocked') else '使える'}\n"
            + f"- 前の夜からの引き継ぎ: {st.get('next') or 'なし'}\n"
-           + "- ページごとの紹介商品の数:\n" + page_status(pages()))
+           + "- ページごとの紹介商品の数:\n" + page_status(pages())
+           + "\n\n## 今夜の点検の材料（_tools/linkcheck.py の結果。2026-12-27〜）\n```json\n" + checkup() + "\n```")
     allow = ["Read", "Edit", "Write", "Glob", "Grep", "WebSearch", "WebFetch",
              "Bash(python3 _tools/amz.py:*)", "Bash(python3 _tools/imgcheck.py:*)"]
     deny = ["Bash(git push:*)", "Bash(git commit:*)", "Bash(git reset:*)", "Bash(git checkout:*)", "Bash(git rebase:*)",
@@ -198,7 +207,8 @@ def main(dry=False):
         mail("【見守りガイド】夜間作業が失敗", f"claude の作業が失敗したので、変更は元に戻しました。\n\n{msg[:1500]}"); return
     files = changed()
     if not files:
-        log(f"変更なし: {msg[:200]}"); return
+        tn0 = json.loads(TONIGHT.read_text()) if TONIGHT.exists() else {}
+        log(f"変更なし: {msg[:200]}" + (f" ／ 点検: {tn0['checkup']}" if tn0.get("checkup") else "")); return
     bad_files = [f for f in files if not ALLOWED.match(f)]
     if bad_files:
         revert(); log("触ってはいけないファイルが変わったので元に戻した: " + ", ".join(bad_files))
@@ -234,7 +244,7 @@ def main(dry=False):
     live_ok = wait_live(tn.get("check_strings") or tn.get("added_products", [])[:2])
     bad = measure(BASE, pages()) if live_ok else ["公開ページへの反映を15分待っても確認できない"]
     head = sh("git", "rev-parse", "--short", "HEAD").strip()
-    log(f"公開 {head}: {tn.get('summary', cm).replace(chr(10), ' ')}" + (f" ／ 公開後の確認で問題: {' / '.join(bad[:3])}" if bad else " ／ 公開ページ確認済み"))
+    log(f"公開 {head}: {tn.get('summary', cm).replace(chr(10), ' ')}" + (f" ／ 点検: {tn['checkup']}" if tn.get("checkup") else "") + (f" ／ 公開後の確認で問題: {' / '.join(bad[:3])}" if bad else " ／ 公開ページ確認済み"))
     if bad:
         mail("【見守りガイド】公開後の確認で問題", f"{head} を公開しましたが、公開ページの確認で問題が出ました。\n\n" + "\n".join(bad) + "\n\n" + tn.get("summary", ""))
 
