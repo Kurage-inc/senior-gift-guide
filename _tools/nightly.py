@@ -94,8 +94,8 @@ def measure(base, names):
         for w, m in r.items():
             if "error" in m:
                 bad.append(f"{n}({w}): 開けない {m['error'][:80]}")
-            elif m["broken"] or m["mism"] or m["empty"] or m["hscroll"]:
-                bad.append(f"{n}({w}): 画像切れ{len(m['broken'])} 名前不一致{m['mism']} 空枠{m['empty']} 横はみ出し{m['hscroll']}")
+            elif (br := [b for b in m["broken"] if not re.match(r"file://[^/]+\.[a-z]+/", b)]) or m["mism"] or m["empty"] or m["hscroll"]:   # 「//」始まりの広告画像（もしも）は手元の file:// では読めないだけなので数えない
+                bad.append(f"{n}({w}): 画像切れ{len(br)} 名前不一致{m['mism']} 空枠{m['empty']} 横はみ出し{m['hscroll']}")
     return bad
 
 
@@ -171,7 +171,8 @@ def wait_live(strings, timeout=900):
                 hit = False
                 for n in ["products"] + [p for p in pages() if p != "products"]:
                     if s in (ROOT / f"{n}.html").read_text():
-                        with urllib.request.urlopen(f"{BASE}{n}?v={int(time.time())}", timeout=30) as r:   # .html なしが正（Python3.10 の urllib は 308 転送をたどれない）
+                        req = urllib.request.Request(f"{BASE}{n}?v={int(time.time())}", headers={"User-Agent": "Mozilla/5.0 (sgg-nightly)"})   # Cloudflare は urllib の既定の名乗りを 403 で弾く
+                        with urllib.request.urlopen(req, timeout=30) as r:   # .html なしが正（Python3.10 の urllib は 308 転送をたどれない）
                             hit = s in r.read().decode("utf-8", "ignore")
                         break
                 ok = ok and hit
