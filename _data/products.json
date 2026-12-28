@@ -1080,6 +1080,41 @@
    "worries": [
     "shukatsu"
    ]
+  },
+  {
+   "id": "a8-hakajimai",
+   "name": "わたしたちの墓じまい（墓じまい・離檀の代行）",
+   "cat": "service",
+   "sub": "shukatsu",
+   "store": "a8",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKN+CI3T76+5XB6+5YJRM",
+   "pixel": "https://www15.a8.net/0.gif?a8mat=4BIXKN+CI3T76+5XB6+5YJRM",
+   "img": null,
+   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIXKN+CI3T76+5XB6+5Z6WX\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www24.a8.net/svt/bgt?aid=261223799756&wid=005&eno=01&mid=s00000027645001004000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=4BIXKN+CI3T76+5XB6+5Z6WX\" alt=\"\">",
+   "price": "お墓の撤去 14.3万円（税込）〜",
+   "price_note": "2026年12月28日に公式サイトで確認。1㎡までの基本料金。離檀代行 13.2万円〜・行政手続きサポート 3.3万円〜（いずれも税込）は別。現地調査は税込22,000円（申し込めば代金から差し引き）",
+   "reason": "お墓の撤去、お寺との離檀の話し合いの代行、改葬の書類づくりの手伝い、遺骨の移し先（永代供養）の紹介をまとめて頼める。全国対応。運営は株式会社フーフー（神奈川県藤沢市）。",
+   "worries": [
+    "shukatsu"
+   ]
+  },
+  {
+   "id": "a8-sankotsu",
+   "name": "散骨船長（海洋散骨）",
+   "cat": "service",
+   "sub": "shukatsu",
+   "store": "a8",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKN+CDXRYQ+5XB6+NTJWY",
+   "pixel": "https://www12.a8.net/0.gif?a8mat=4BIXKN+CDXRYQ+5XB6+NTJWY",
+   "img": null,
+   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIXKN+CDXRYQ+5XB6+NUES1\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www29.a8.net/svt/bgt?aid=261223799749&wid=005&eno=01&mid=s00000027645004005000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www13.a8.net/0.gif?a8mat=4BIXKN+CDXRYQ+5XB6+NUES1\" alt=\"\">",
+   "banner_note": "バナーの19,000円は税抜・遺骨を粉にして送った場合の代行委託の料金です。",
+   "price": "代行委託散骨 20,900円（税込）〜",
+   "price_note": "2026年12月28日に公式サイトで確認。遺骨を粉にする費用（パウダー代 22,000円・税込）は別。お墓に入っていた遺骨は乾燥代 5,500円（税込）も別",
+   "reason": "家族が船に乗らずスタッフに任せる代行委託、ほかの家族と乗る合同乗船、船を貸し切る貸切乗船の3つのプランがある海洋散骨。生前の申し込みもできる。運営は株式会社フーフー（わたしたちの墓じまいと同じ会社）。",
+   "worries": [
+    "shukatsu"
+   ]
   }
  ]
 }
