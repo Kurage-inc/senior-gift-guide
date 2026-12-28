@@ -74,7 +74,8 @@ def price_html(p):
 
 def btn(p, label=None, cls="btn"):
     rk = f'<a class="rk" href="{e(p["rakuten"])}" {REL}>楽天市場で探す</a>' if p.get("rakuten") else ""
-    return f'<a class="{cls}" href="{e(p["url"])}" {REL}>{label or STORE[p["store"]]}</a>{rk}{pixel(p)}'
+    ms = ' referrerpolicy="no-referrer-when-downgrade" attributionsrc' if p["store"] == "moshimo" else ""   # もしもの指定の属性
+    return f'<a class="{cls}" href="{e(p["url"])}" {REL}{ms}>{label or STORE[p["store"]]}</a>{rk}{pixel(p)}'
 
 
 def banner(p):

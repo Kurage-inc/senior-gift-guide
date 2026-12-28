@@ -45,6 +45,10 @@
   [
    "kiroku",
    "思い出を残す"
+  ],
+  [
+   "shukatsu",
+   "終活・葬儀"
   ]
  ],
  "products": [
@@ -1042,6 +1046,39 @@
    "reason": "古いお風呂を、TOTO・LIXILなどのユニットバスに交換する工事の専門店。商品代と標準工事費を含めた総額を表示している。出張見積もりは無料。工事保証10年・商品保証2年（付帯工事は5年）。対応は関東・関西の一部地域。運営は株式会社ミナト。",
    "worries": [
     "samui"
+   ]
+  },
+  {
+   "id": "a8-mimitarou",
+   "name": "みみ太郎（立体集音器）",
+   "cat": "kaigo",
+   "store": "a8",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIZX4+AWY74I+5I6G+5YRHE",
+   "pixel": "https://www16.a8.net/0.gif?a8mat=4BIZX4+AWY74I+5I6G+5YRHE",
+   "img": null,
+   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIZX4+AWY74I+5I6G+5Z6WX\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www27.a8.net/svt/bgt?aid=261226840660&wid=005&eno=01&mid=s00000025684001004000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www11.a8.net/0.gif?a8mat=4BIZX4+AWY74I+5I6G+5Z6WX\" alt=\"\">",
+   "price": "55,000円（税込）〜",
+   "price_note": "2026年12月28日に公式サイトで確認。片耳用のSX-011-2は52,800円（税込）",
+   "reason": "群馬県の自社工場で作る日本製の集音器。耳かけ型（SX-013）・イヤホンとポケットの本体（SX-011-2）・置き型（SX-009）がある。10日間の無料貸出しがあり、送る送料は会社持ち、返す送料だけ自己負担。補聴器ではなく集音器。",
+   "worries": [
+    "kikoe"
+   ]
+  },
+  {
+   "id": "moshimo-sofami",
+   "name": "ソファミ（1日葬・家族葬の葬儀サービス）",
+   "cat": "service",
+   "sub": "shukatsu",
+   "store": "moshimo",
+   "url": "//af.moshimo.com/af/c/click?a_id=6025199&p_id=7880&pc_id=22841&pl_id=98018",
+   "pixel": "//i.moshimo.com/af/i/impression?a_id=6025199&p_id=7880&pc_id=22841&pl_id=98018",
+   "img": null,
+   "banner": "<a href=\"//af.moshimo.com/af/c/click?a_id=6025199&p_id=7880&pc_id=22841&pl_id=98071\" rel=\"nofollow\" referrerpolicy=\"no-referrer-when-downgrade\" attributionsrc><img src=\"//image.moshimo.com/af-img/6249/000000098071.png\" width=\"600\" height=\"600\" style=\"border:none;\"></a><img src=\"//i.moshimo.com/af/i/impression?a_id=6025199&p_id=7880&pc_id=22841&pl_id=98071\" width=\"1\" height=\"1\" style=\"border:none;\" loading=\"lazy\">",
+   "price": "直葬 86,900円（税込）〜（資料請求の割引を使った場合）",
+   "price_note": "2026年12月28日に公式サイトで確認。割引なしの通常価格は直葬 129,000円（税抜）。火葬場に払う火葬料金は別に必要で、状況により追加料金がかかる場合がある",
+   "reason": "直葬・火葬式・1日葬・家族葬の4つの決まったプランがある葬儀サービス。全国の提携式場を使う。電話は24時間365日受け付け。事前に資料を取り寄せると割引が使え、資料は葬儀の封筒と分からない形で届く。運営は株式会社ALL in（旧名「家族葬のこれから」）。",
+   "worries": [
+    "shukatsu"
    ]
   }
  ]
