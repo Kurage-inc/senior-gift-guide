@@ -1127,6 +1127,55 @@
    "worries": [
     "shukatsu"
    ]
+  },
+  {
+   "id": "a8-oyatoko",
+   "name": "おやとこ（家族信託の手続きの手伝い）",
+   "cat": "service",
+   "sub": "shukatsu",
+   "store": "a8",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKN+B7O00I+5GYA+5YRHE",
+   "pixel": "https://www15.a8.net/0.gif?a8mat=4BIXKN+B7O00I+5GYA+5YRHE",
+   "img": null,
+   "price": "初期費用 231,000円（税込）〜・月額 2,728円（税込）〜",
+   "price_note": "2026年12月29日に公式サイトで確認。初期費用は金銭3,000万円を信託した場合で、信託する財産の額で変わる（1億円まで1.1%）。契約書の作成（弁護士）・登記（司法書士）・公正証書にする費用は別",
+   "reason": "親の預金や自宅の管理を、元気なうちに子どもなどへ託す「家族信託」の契約づくりを手伝う。全国対応で、相談は無料。親や兄弟への説明に専門家が同席することもできる。運営は株式会社こころのカンパニー（旧トリニティ・テクノロジー）。",
+   "worries": [
+    "shukatsu"
+   ]
+  },
+  {
+   "id": "a8-ohisapo",
+   "name": "おひさぽ（身元保証・死後の手続きの代行）",
+   "cat": "service",
+   "sub": "shukatsu",
+   "store": "a8",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIXKN+AWCRIQ+5GYA+BWVTE",
+   "pixel": "https://www13.a8.net/0.gif?a8mat=4BIXKN+AWCRIQ+5GYA+BWVTE",
+   "img": null,
+   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIXKN+AWCRIQ+5GYA+BXB8X\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www22.a8.net/svt/bgt?aid=261223799659&wid=005&eno=01&mid=s00000025525002003000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4BIXKN+AWCRIQ+5GYA+BXB8X\" alt=\"\">",
+   "price": "身元保証・事務支援 16.5万円（税込・都度払い）〜",
+   "price_note": "2026年12月29日に公式サイトで確認。都度払いは入院1回11万円・施設入居1回16.5万円が別。一生涯の契約は99万円（税込）。契約は公正証書で作るため公証役場の費用が別",
+   "reason": "入院や施設入居のときの身元保証人、入退院や役所の手続き、預金の管理、亡くなった後の葬儀・納骨・解約手続きまで、必要なものを選んで契約できる。頼れる家族が近くにいない高齢者向け。運営は株式会社こころのカンパニー（おやとこと同じ会社）。",
+   "worries": [
+    "shukatsu"
+   ]
+  },
+  {
+   "id": "a8-sunnymaid",
+   "name": "サニーメイドサービス（ニチイの家事代行）",
+   "cat": "service",
+   "sub": "tetsudai",
+   "store": "a8",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIZX4+9BSL1U+5Y56+5YJRM",
+   "pixel": "https://www14.a8.net/0.gif?a8mat=4BIZX4+9BSL1U+5Y56+5YJRM",
+   "img": null,
+   "price": "2名で1回 15,000円（税込・スポット1時間）〜",
+   "price_note": "2026年12月29日に公式サイトで確認。交通費は1名990円（税込）が別。定期プランは3か月以上の契約で、月1回1時間 11,500円（2名分・税込）〜。地域によって使えるプランが違う",
+   "reason": "ニチイ学館が運営する家事代行。フィリピンで家事の国家資格をとったスタッフが、掃除・洗濯・片付け・買い物などをする。定期プランは鍵を預けて留守中にも頼める。前日17時までの連絡ならキャンセル料はかからない（特急プランを除く）。",
+   "worries": [
+    "kaigo"
+   ]
   }
  ]
 }
