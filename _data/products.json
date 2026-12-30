@@ -864,7 +864,8 @@
    "price_note": "2026年12月23日に公式サイトで確認。容量を増やす有料プランはApp Storeのアプリ内課金",
    "reason": "写真・動画・声・思い出話を家族で持ち寄ると、AIが文章を要約して電子の家族ブックにまとめる。物を増やさない贈り物に。",
    "worries": [
-    "gift"
+    "gift",
+    "mago"
    ],
    "detail": "なぜこの1件か：物を増やさずに贈れて、帰省のときに親と一緒に作れるためです。写真や動画を選び、思い出のタイトルとエピソードを入れると、AIが文章を要約して電子ブック「家族ブック」にまとめます。ボイスメッセージ、家族年表、家系図もあります。提供はカナイゴト株式会社です。<br><br>向く家庭：還暦・退職・敬老の日などの節目に、親の昔話を家族で残したい。離れて暮らす家族も招待して一緒に作りたい（招待は人数無制限）。<br><br>向かない場合：紙のアルバムや本として手元に置きたい場合（電子ブックです）。親がスマホを使わない場合は、子ども側のスマホで作って見せる形になります。<br><br>総額の目安：無料プランでもAI要約・家族ブックを含むすべての機能が使え、保存容量は1GBです。容量を増やす有料プランは、App Storeのアプリ内課金です（2026年12月23日に公式サイトで確認）。<br><br>やめ方：有料プランは、iPhoneの「設定」→自分の名前→「サブスクリプション」から解約できます。解約後もアカウントとデータは残ります。アカウントを削除すると、登録したデータはすべて消えます。写真や声のデータは日本国内のクラウドに保存されると説明されています。",
    "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIXKN+CMVA1E+5TKQ+61JSH\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www20.a8.net/svt/bgt?aid=261223799764&wid=005&eno=01&mid=s00000027161001015000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www16.a8.net/0.gif?a8mat=4BIXKN+CMVA1E+5TKQ+61JSH\" alt=\"\">",
@@ -1136,10 +1137,36 @@
    "store": "amazon",
    "url": "https://www.amazon.co.jp/dp/B0041O8WHO?tag=mimamori01-22",
    "img": "https://m.media-amazon.com/images/P/B0041O8WHO.09.LZZZZZZZ.jpg",
-   "reason": "銀行口座・保険・クレジットカード・連絡先など、今日から書ける項目がそろったエンディングノート。セミB5・32枚で、CD-Rや写真を入れられるディスクケースが付く。",
+   "reason": "銀行口座・保険・クレジットカードなど、今日から書ける項目がそろったエンディングノート。セミB5・32枚で、CD-Rや写真を入れられるディスクケースが付く。",
    "worries": [
     "shukatsu"
    ]
+  },
+  {
+   "id": "B09B2RLPLV",
+   "name": "Amazon Echo Show 5（第3世代）グレーシャーホワイト",
+   "cat": "mimamori",
+   "store": "amazon",
+   "url": "https://www.amazon.co.jp/dp/B09B2RLPLV?tag=mimamori01-22",
+   "img": "https://m.media-amazon.com/images/P/B09B2RLPLV.09.LZZZZZZZ.jpg",
+   "reason": "5.5インチの画面とカメラの付いた小さなスマートスピーカー。家族のEcho Showとビデオ通話ができ、上部のボタンでマイクとカメラを手で切れる。実家にWi-Fiが要る。",
+   "worries": [
+    "mago"
+   ],
+   "rakuten": "https://hb.afl.rakuten.co.jp/hgc/5b1cf41b.7dec8a8a.5b1cf41c.b7ddf811/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FEcho%2520Show%25205%2520%25E7%25AC%25AC3%25E4%25B8%2596%25E4%25BB%25A3%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FEcho%2520Show%25205%2520%25E7%25AC%25AC3%25E4%25B8%2596%25E4%25BB%25A3%2F"
+  },
+  {
+   "id": "B0DYC1LM11",
+   "name": "Amazon Echo Show 8（2025年発売）",
+   "cat": "mimamori",
+   "store": "amazon",
+   "url": "https://www.amazon.co.jp/dp/B0DYC1LM11?tag=mimamori01-22",
+   "img": "https://m.media-amazon.com/images/P/B0DYC1LM11.09.LZZZZZZZ.jpg",
+   "reason": "Echo Show 5より画面が大きい、カメラ付きのスマートスピーカー。孫の顔を大きく見たい、居間の離れた場所から見る家に。マイクを切るボタンは画面の右側。実家にWi-Fiが要る。",
+   "worries": [
+    "mago"
+   ],
+   "rakuten": "https://hb.afl.rakuten.co.jp/hgc/5b1cf41b.7dec8a8a.5b1cf41c.b7ddf811/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FEcho%2520Show%25208%25202025%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FEcho%2520Show%25208%25202025%2F"
   },
   {
    "id": "a8-oyatoko",
