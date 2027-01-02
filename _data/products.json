@@ -145,6 +145,32 @@
    "rakuten": "https://hb.afl.rakuten.co.jp/hgc/5b1cf41b.7dec8a8a.5b1cf41c.b7ddf811/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%2591%25E3%2583%258A%25E3%2582%25BD%25E3%2583%258B%25E3%2583%2583%25E3%2582%25AF%2520FE-KXW05%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%2591%25E3%2583%258A%25E3%2582%25BD%25E3%2583%258B%25E3%2583%2583%25E3%2582%25AF%2520FE-KXW05%2F"
   },
   {
+   "id": "B09BTV9SSQ",
+   "name": "デロンギ オイルヒーター ヴェルティカルド RHJ21F0812-GY",
+   "cat": "kurashi",
+   "store": "amazon",
+   "url": "https://www.amazon.co.jp/dp/B09BTV9SSQ?tag=mimamori01-22",
+   "img": "https://m.media-amazon.com/images/P/B09BTV9SSQ.09.LZZZZZZZ.jpg",
+   "reason": "温風を出さず、じんわり暖めるオイルヒーター。電力は500W・700W・1200Wの3段階。部屋が暖まるまで30分〜1時間ほどかかり、断熱の弱い部屋には向かない。",
+   "worries": [
+    "danbou"
+   ],
+   "rakuten": "https://hb.afl.rakuten.co.jp/hgc/5b1cf41b.7dec8a8a.5b1cf41c.b7ddf811/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%2587%25E3%2583%25AD%25E3%2583%25B3%25E3%2582%25AE%2520RHJ21F0812-GY%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%2587%25E3%2583%25AD%25E3%2583%25B3%25E3%2582%25AE%2520RHJ21F0812-GY%2F"
+  },
+  {
+   "id": "B0DGPBD2QP",
+   "name": "パナソニック セラミックファンヒーター DS-FZX1200-W",
+   "cat": "kurashi",
+   "store": "amazon",
+   "url": "https://www.amazon.co.jp/dp/B0DGPBD2QP?tag=mimamori01-22",
+   "img": "https://m.media-amazon.com/images/P/B0DGPBD2QP.09.LZZZZZZZ.jpg",
+   "reason": "すぐに温風が出るセラミックファンヒーター。人がいなくなると温風を止めるセンサーと、8時間の切り忘れ防止がある。電気代は高めなので、脱衣所など短い時間の場所に。",
+   "worries": [
+    "danbou"
+   ],
+   "rakuten": "https://hb.afl.rakuten.co.jp/hgc/5b1cf41b.7dec8a8a.5b1cf41c.b7ddf811/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%2591%25E3%2583%258A%25E3%2582%25BD%25E3%2583%258B%25E3%2583%2583%25E3%2582%25AF%2520DS-FZX1200%2F&m=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%2591%25E3%2583%258A%25E3%2582%25BD%25E3%2583%258B%25E3%2583%2583%25E3%2582%25AF%2520DS-FZX1200%2F"
+  },
+  {
    "id": "B08L9LWWTX",
    "name": "オーム電機 LEDセンサーライト LS-B60JF-4",
    "cat": "mimamori",
@@ -341,7 +367,7 @@
   },
   {
    "id": "B00NN1RXU8",
-   "name": "プラスハート 使い捨て食事用エプロン 60枚入",
+   "name": "プラスハート 使い捨て食事用エプロン ポケット付 60枚入",
    "cat": "kaigo",
    "store": "amazon",
    "url": "https://www.amazon.co.jp/dp/B00NN1RXU8?tag=mimamori01-22",
